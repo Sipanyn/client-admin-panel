@@ -1,0 +1,14 @@
+{
+  "dashboard": "Dashboard",
+  "orders": "Orders",
+  "bookmarks": "Bookmarks",
+  "addresses": "Addresses",
+  "messages": "Messages",
+  "logout": "Log Out",
+  "save": "Save",
+  "nameRequired": "Name is required",
+  "phoneRequired": "Phone number is required",
+  "invalidPhone": "Phone must be 11 digits starting with 09",
+  "profileSaved": "Profile updated",
+  "saveFailed": "Could not save your changes"
+}

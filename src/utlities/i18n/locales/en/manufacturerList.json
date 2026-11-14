@@ -1,0 +1,25 @@
+{
+  "title": "Available Manufacturers",
+  "subtitle": "Select one manufacturer to view details and proceed.",
+  "selected": "Selected",
+  "Selectmanufacturer": "Select Manufacturer",
+  "manufacturer": "Manufacturer",
+  "product": "Product",
+  "price": "Price",
+  "time": "completion time",
+  "next": "Next",
+  "unit": "$",
+  "remainingTime": {
+    "day": "{{formattedCount}} day",
+    "day_plural": "{{formattedCount}} days",
+    "week": "{{formattedCount}} week",
+    "week_plural": "{{formattedCount}} weeks",
+    "hour": "{{formattedCount}} hour",
+    "hour_plural": "{{formattedCount}} hours"
+  },
+  "manufacturerName": {
+    "tehranWoodFactory": "Tehran Wood Factory",
+    "tabrizWoodFactory": "Tabriz Wood Factory",
+    "shirazWoodFactory": "Shiraz Wood Factory"
+  }
+}

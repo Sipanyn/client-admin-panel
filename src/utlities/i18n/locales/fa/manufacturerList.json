@@ -1,0 +1,22 @@
+{
+  "title": "تولیدکنندگان موجود",
+  "subtitle": "برای مشاهده جزئیات و ادامه، یک تولیدکننده را انتخاب کنید.",
+  "selected": "انتخاب شده",
+  "Selectmanufacturer": "انتخاب تولیدکننده",
+  "manufacturer": "تولیدکننده",
+  "product": "محصول",
+  "price": "قیمت",
+  "time": "زمان تکمیل",
+  "next": "بعدی",
+  "unit": "تومان",
+  "remainingTime": {
+    "day": "{{formattedCount}} روز",
+    "week": "{{formattedCount}} هفته",
+    "hour": "{{formattedCount}} ساعت"
+  },
+  "manufacturerName": {
+    "tehranWoodFactory": "کارخانه چوب تهران",
+    "tabrizWoodFactory": "کارخانه چوب تبریز",
+    "shirazWoodFactory": "کارخانه چوب شیراز"
+  }
+}

@@ -1,0 +1,27 @@
+.MyFont {
+  font-family: "MyFont";
+}
+.BalooBhaijaan {
+  font-family: "BalooBhaijaan";
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+/* Remove  autofill background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: inherit;
+  transition: background-color 999999s ease-in-out 0s;
+  box-shadow: 0 0 0 1000px transparent inset;
+}
+
+/* body {
+  overflow: hidden;
+} */

@@ -1,0 +1,14 @@
+{
+  "dashboard": "داشبورد",
+  "orders": "سفارش‌ها",
+  "bookmarks": "علاقه‌مندی‌ها",
+  "addresses": "آدرس‌ها",
+  "messages": "پیام‌ها",
+  "logout": "خروج",
+  "save": "ذخیره",
+  "nameRequired": "نام الزامی است",
+  "phoneRequired": "شماره تلفن الزامی است",
+  "invalidPhone": "شماره تلفن باید ۱۱ رقم و با ۰۹ شروع شود",
+  "profileSaved": "پروفایل به‌روزرسانی شد",
+  "saveFailed": "ذخیره تغییرات انجام نشد"
+}

@@ -1,0 +1,15 @@
+{
+  "home": "Home",
+  "categories": "Categories",
+  "category_1": "Category 1",
+  "category_2": "Category 2",
+  "category_3": "Category 3",
+  "shop": "Shop",
+  "blog": "Blog",
+
+  "account": "Account",
+  "language": "Language",
+  "theme": "Theme",
+  "signIn": "Login | Register",
+  "orderNow": "Order Now"
+}

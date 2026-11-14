@@ -1,0 +1,25 @@
+{
+  "email": {
+    "label": "Email address",
+    "placeholder": "Enter your email"
+  },
+  "password": {
+    "label": "Password",
+    "placeholder": "Enter your password",
+    "forgot": "Forgot password?"
+  },
+  "submit": {
+    "label": "Sign in",
+    "loading": "Loading..."
+  },
+
+  "server": {
+    "400": "Invalid request.",
+    "401": "Invalid email or password.",
+    "403": "You don't have permission to access this resource.",
+    "404": "The requested resource was not found.",
+    "422": "Please check your input.",
+    "500": "Something went wrong on the server.",
+    "default": "An unexpected error occurred. Please try again."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "email": {
+    "label": "Email address",
+    "placeholder": "Enter your email",
+    "error": "Please enter a valid email address."
+  },
+  "password": {
+    "label": "Password",
+    "placeholder": "Enter your password",
+    "error": "Password is required."
+  },
+  "firstName": {
+    "label": "First name",
+    "placeholder": "Enter your first name",
+    "error": "First name must be at least 2 characters."
+  },
+  "lastName": {
+    "label": "Last name",
+    "placeholder": "Enter your last name",
+    "error": "Last name must be at least 2 characters."
+  },
+  "phone": {
+    "label": "Phone number",
+    "placeholder": "Enter your phone number",
+    "error": "Please enter a valid phone number."
+  },
+  "confirmPassword": {
+    "label": "Confirm password",
+    "placeholder": "Confirm your password",
+    "error": "Please confirm your password.",
+    "mismatch": "Passwords do not match."
+  },
+  "submit": {
+    "login": "Sign in",
+    "register": "Create account",
+    "loading": "Loading..."
+  },
+  "google": {
+    "login": "Continue with Google",
+    "register": "Sign up with Google"
+  },
+  "server": {
+    "400": "Invalid request.",
+    "401": "Invalid email or password.",
+    "403": "You don't have permission to access this resource.",
+    "404": "The requested resource was not found.",
+    "409": "This email address is already registered.",
+    "422": "Please check your input.",
+    "429": "Too many requests. Please try again later.",
+    "500": "Something went wrong on the server.",
+    "502": "The server is temporarily unavailable.",
+    "503": "The service is currently unavailable.",
+    "default": "An unexpected error occurred. Please try again."
+  }
+}

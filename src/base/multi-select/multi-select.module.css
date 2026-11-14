@@ -1,0 +1,20 @@
+/* src/base/multi-select/multi-select.module.css */
+
+.custom_scrollBar {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f9fafb;
+}
+
+.custom_scrollBar::-webkit-scrollbar {
+  width: Thin;
+}
+
+.custom_scrollBar::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.custom_scrollBar::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 6px;
+}
