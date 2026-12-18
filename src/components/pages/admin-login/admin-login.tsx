@@ -121,7 +121,7 @@ export default function AdminLogin() {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute end-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-wood"
+                  className="absolute inset-e-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-wood"
                 >
                   <i
                     className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}
