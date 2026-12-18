@@ -11,6 +11,8 @@ import AdminInbox from "@/components/pages/admin-dashboard/admin-inbox/admin-inb
 import AdminProfile from "@/components/pages/admin-dashboard/admin-profile/admin-profile";
 import AdminNotifications from "@/components/pages/admin-dashboard/admin-notifications/admin-notifications";
 import AdminDashboardTasks from "@/components/pages/admin-dashboard/admin-dashboard-tasks/admin-dashboard-tasks";
+import AdminLogin from "@/components/pages/admin-login/admin-login";
+import { StaffLoginRoute, StaffRoute } from "./StaffRoute";
 
 export const router = createBrowserRouter([
   {
@@ -18,8 +20,20 @@ export const router = createBrowserRouter([
     element: <Navigate to="/admin/dashboard" replace />,
   },
   {
+    path: "/login",
+    element: (
+      <StaffLoginRoute>
+        <AdminLogin />
+      </StaffLoginRoute>
+    ),
+  },
+  {
     path: "/admin",
-    element: <AdminMainLayout />,
+    element: (
+      <StaffRoute roles={["admin"]}>
+        <AdminMainLayout />
+      </StaffRoute>
+    ),
     children: [
       { index: true, element: <Navigate to="dashboard" replace /> },
       { path: "dashboard", element: <AdDashboard /> },

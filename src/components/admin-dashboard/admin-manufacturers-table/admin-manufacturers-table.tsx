@@ -62,20 +62,20 @@ export default function AdminManufacturersTable({
                     {manufacturer.name}
                   </td>
                   <td className="px-6 py-4 text-gray-700 dark:text-neutral-400 whitespace-nowrap">
-                    {manufacturer.ceoName}
+                    {manufacturer.ceoName || "-"}
                   </td>
                   <td className="px-6 py-4 text-gray-700 dark:text-neutral-400 whitespace-nowrap">
                     {manufacturer.email}
                   </td>
                   <td className="px-6 py-4 text-gray-700 dark:text-neutral-400 whitespace-nowrap">
-                    {manufacturer.phone}
+                    {manufacturer.phone || "-"}
                   </td>
                   <td className="px-6 py-4 text-gray-700 dark:text-neutral-400 whitespace-nowrap">
                     <span
                       className="block max-w-65 truncate"
                       title={manufacturer.address}
                     >
-                      {manufacturer.address}
+                      {manufacturer.address || "-"}
                     </span>
                   </td>
                   <td className="px-6 py-4">

@@ -9,6 +9,7 @@ import i18n from "@/utlities/i18n";
 
 import { type Dispatch, type SetStateAction } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useStaffAuthStore } from "@/stores/staffAuthStore";
 
 type SideMenuProps = {
   sideMenuItemActive: string;
@@ -24,6 +25,7 @@ const AdDashSideBar: React.FC<SideMenuProps> = ({
   const isFa = i18n.language === "fa";
   const navigate = useNavigate();
   const location = useLocation(); // ✅ Get current route
+  const logout = useStaffAuthStore((s) => s.logout);
 
   const unreadCount = useInboxStore(
     (state) => state.items.filter((item) => !item.isRead).length,
@@ -91,7 +93,14 @@ const AdDashSideBar: React.FC<SideMenuProps> = ({
           return (
             <li
               key={item.id}
-              onClick={() => navigate(item.path)} // ✅ No setSideMenuItemActive needed
+              onClick={async () => {
+                if (item.isLogout) {
+                  await logout();
+                  navigate("/login", { replace: true });
+                  return;
+                }
+                navigate(item.path);
+              }}
               className={clx(
                 "relative py-2.5 px-4 flex items-center gap-3 group cursor-pointer",
                 !isSidebarOpen && "justify-center px-6.5",

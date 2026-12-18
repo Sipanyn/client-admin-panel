@@ -1,4 +1,10 @@
 import { create } from "zustand";
+import {
+  createVendor,
+  deleteVendor,
+  listVendors,
+  type ServerVendor,
+} from "@/lib/staff/vendorApi";
 
 export interface Manufacturer {
   id: string;
@@ -7,106 +13,110 @@ export interface Manufacturer {
   email: string;
   phone: string;
   address: string;
+  status: string;
+  ordersCount: number;
 }
 
-const manufacturers: Manufacturer[] = [
-  {
-    id: "1",
-    name: "Aras Wood",
-    ceoName: "Ali Karimi",
-    email: "info@araswood.com",
-    phone: "+98 912 123 4567",
-    address: "Urmia, West Azerbaijan, Iran",
-  },
-  {
-    id: "2",
-    name: "Modern Build Co",
-    ceoName: "Reza Ahmadi",
-    email: "contact@modernbuild.com",
-    phone: "+98 914 555 6677",
-    address: "Tabriz, East Azerbaijan, Iran",
-  },
-  {
-    id: "3",
-    name: "Pars Industrial Group",
-    ceoName: "Hossein Moradi",
-    email: "sales@parsindustrial.com",
-    phone: "+98 911 234 8899",
-    address: "Tehran, Iran",
-  },
-  {
-    id: "4",
-    name: "Caspian Timber",
-    ceoName: "Mehdi Jafari",
-    email: "support@caspiantimber.com",
-    phone: "+98 913 777 1122",
-    address: "Rasht, Gilan, Iran",
-  },
-  {
-    id: "5",
-    name: "Azar Furniture Supply",
-    ceoName: "Saeed Mohammadi",
-    email: "office@azarfurniture.com",
-    phone: "+98 915 888 3344",
-    address: "Urmia, West Azerbaijan, Iran",
-  },
-];
+export type ManufacturerInput = {
+  name: string;
+  ceoName: string;
+  email: string;
+  phone: string;
+  address: string;
+};
+
+const toManufacturer = (v: ServerVendor): Manufacturer => ({
+  id: String(v.id),
+  name: v.name,
+  ceoName: v.ceo_name ?? "",
+  email: v.email,
+  phone: v.phone ?? "",
+  address: v.address ?? "",
+  status: v.status,
+  ordersCount: v.orders_count ?? 0,
+});
+
+// A random password without look-alike characters. The manufacturer can't change it themselves yet.
+const generatePassword = () => {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+  const limit = 256 - (256 % alphabet.length); // avoids a biased pick
+  let out = "";
+  while (out.length < 14) {
+    const byte = crypto.getRandomValues(new Uint8Array(1))[0];
+    if (byte < limit) out += alphabet[byte % alphabet.length];
+  }
+  return out;
+};
+
+const messageOf = (err: unknown, fallback: string) =>
+  err instanceof Error ? err.message : fallback;
 
 interface ManufacturerStore {
   manufacturers: Manufacturer[];
   loading: boolean;
   error: string | null;
   fetchManufacturers: () => Promise<void>;
-  createManufacturer: (data: Omit<Manufacturer, "id">) => Promise<void>;
+  // Resolves with the generated password, to be shown once.
+  createManufacturer: (
+    data: ManufacturerInput,
+  ) => Promise<{ email: string; password: string }>;
   removeManufacturer: (id: string) => Promise<void>;
   clearError: () => void;
 }
 
 export const useAllManufacturersStore = create<ManufacturerStore>((set) => ({
-  manufacturers,
+  manufacturers: [],
   loading: false,
   error: null,
 
   fetchManufacturers: async () => {
     set({ loading: true, error: null });
     try {
-      set({ manufacturers });
-    } catch (err: any) {
-      set({ error: err.message || "Something went wrong while fetching data" });
+      const list = await listVendors();
+      set({ manufacturers: list.map(toManufacturer) });
+    } catch (err) {
+      set({ error: messageOf(err, "Could not load the manufacturers.") });
     } finally {
       set({ loading: false });
     }
   },
 
   createManufacturer: async (data) => {
-    set({ loading: true, error: null });
+    set({ error: null });
+    const password = generatePassword();
     try {
-      const newManufacturer: Manufacturer = {
-        id: crypto.randomUUID(),
-        ...data,
-      };
+      const created = await createVendor({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        password,
+        ceo_name: data.ceoName,
+        address: data.address,
+      });
 
-      set((state) => ({
-        manufacturers: [newManufacturer, ...state.manufacturers],
-      }));
-    } catch (err: any) {
-      set({ error: err.message || "Failed to add manufacturer" });
+      const row = toManufacturer({
+        ...created,
+        ceo_name: created.ceo_name ?? data.ceoName,
+        address: created.address ?? data.address,
+      });
+      set((state) => ({ manufacturers: [row, ...state.manufacturers] }));
+      return { email: data.email, password };
+    } catch (err) {
+      set({ error: messageOf(err, "Could not add the manufacturer.") });
       throw err;
-    } finally {
-      set({ loading: false });
     }
   },
 
   removeManufacturer: async (id) => {
-    set({ loading: true, error: null });
+    set({ error: null });
     try {
+      await deleteVendor(id);
       set((state) => ({
-        manufacturers: state.manufacturers.filter((item) => item.id !== id),
+        manufacturers: state.manufacturers.filter((m) => m.id !== id),
       }));
-    } catch (err: any) {
-      set({ error: err.message || "Failed to delete manufacturer" });
-    } finally {
-      set({ loading: false });
+    } catch (err) {
+      // A manufacturer with orders usually can't be deleted.
+      set({ error: messageOf(err, "Could not delete the manufacturer.") });
     }
   },
 
