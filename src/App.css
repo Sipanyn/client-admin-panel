@@ -4,24 +4,25 @@
 @import "@fontsource-variable/geist";
 :root {
   --canvas-bg: #ffffff;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: #ffffff;
+  --foreground: #0e2a3d;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: #0e395b;
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
+  --muted-foreground: #46606f;
+  --accent: #7fe9ee;
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
+  --border: #e2e8f0;
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: #41879a;
+  --link: #246685;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -36,6 +37,12 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --surface: #f1f7f7;
+  --cta: #f15f29;
+  --cta-hover: #ea580c;
+  --cta-foreground: #081b28;
+  --success: #10b981;
+  --rating: #fbbf24;
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -53,20 +60,68 @@
 }
 
 @theme {
-  /* === WOODCRAFT COLOR PALETTE === */
+  /* Brand: ink and navy */
+  --color-ink-950: #081b28;
+  --color-ink-900: #0a2233;
+  --color-ink-800: #0e2a3d;
+  --color-ink-500: #46606f; /* muted text */
+  --color-navy-700: #0e395b;
 
-  --color-wood: #b68a60; /* Primary wood tone — use for secondary buttons, highlights, product price */
-  --color-wood-dark: #8a6a47; /* Dark wood — perfect for header/nav background or strong accents */
-  --color-wood-light: #d9bfa5; /* Light wood — subtle borders, soft backgrounds, card accents */
+  /* Brand: ocean (the logo gradient, dark to light) and aqua */
+  --color-ocean-600: #246685;
+  --color-ocean-500: #41879a;
+  --color-ocean-400: #6cb9b8;
+  --color-aqua-300: #7fe9ee;
 
-  --color-neutral-bg: #f7f4ef; /* Main page background — clean, premium, minimal */
-  --color-surface: #ece7e1; /* Card background — product cards, sections, containers */
+  /* CTA */
+  --color-flame-600: #ea580c;
+  --color-flame-500: #f15f29;
+  --color-flame-400: #ff7f50;
 
-  --color-text-dark: #2b2b2b; /* Primary text — titles, headings, strong readable text */
-  --color-text-muted: #6f6f6f; /* Muted text — descriptions, subtitles, small UI labels */
+  /* Surfaces and lines */
+  --color-mist-50: #f1f7f7;
+  --color-mist-100: #e6f2f2;
+  --color-line-200: #e2e8f0;
 
-  --color-accent: #4a7c59; /* Accent green — primary buttons, AI features, active icons */
-  --color-accent-light: #6faf82; /* Light accent — hover states, badges, soft highlights */
+  /* Product imagery only */
+  --color-timber-300: #c9a27a;
+  --color-timber-700: #8b5a2b;
+  --color-graphite-800: #3b3b3b;
+
+  --color-danger-600: #dc2626;
+
+  /* LEGACY NAMES, bridged to the new palette. */
+  --color-wood: #246685;
+  --color-wood-dark: #0e395b;
+  --color-wood-light: #6cb9b8;
+  --color-neutral-bg: #f1f7f7;
+  --color-text-dark: #0e2a3d;
+  --color-text-muted: #46606f;
+  --color-accent-light: #6cb9b8;
+}
+
+@utility bg-gradient-cta {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-flame-600),
+    var(--color-flame-400)
+  );
+}
+@utility bg-gradient-dark-hero {
+  background-image: linear-gradient(
+    180deg,
+    #0e395b 0%,
+    #0a2233 50%,
+    #081b28 100%
+  );
+}
+
+@utility bg-gradient-glow {
+  background-image: radial-gradient(
+    circle,
+    rgb(127 233 238 / 0.35),
+    transparent
+  );
 }
 
 @layer utilities {
@@ -307,6 +362,13 @@ body::-webkit-scrollbar-thumb:hover {
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-success: var(--success);
+  --color-rating: var(--rating);
+  --color-link: var(--link);
+  --color-cta-foreground: var(--cta-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -317,24 +379,25 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  --background: #0a2233;
+  --foreground: #ffffff;
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
+  --popover-foreground: #0a2233;
+  --primary: #7fe9ee;
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
+  --muted-foreground: #a8bccb;
+  --accent: #7fe9ee;
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 0.1);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --ring: #7fe9ee;
+  --link: #7fe9ee;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -348,6 +411,12 @@ body::-webkit-scrollbar-thumb:hover {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --surface: #0e2a3d;
+  --cta-foreground: #081b28;
+  --cta: #f15f29;
+  --cta-hover: #ea580c;
+  --success: #10b981;
+  --rating: #fbbf24;
 }
 
 @layer base {
@@ -359,5 +428,9 @@ body::-webkit-scrollbar-thumb:hover {
   }
   html {
     @apply font-sans;
+    /* Prevent horizontal scrollbar from full-bleed sections (100vw includes
+       the vertical scrollbar on Windows). `clip` does not create a scroll
+       container, so the sticky header keeps working. */
+    overflow-x: clip;
   }
 }
