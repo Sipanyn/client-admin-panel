@@ -2,8 +2,10 @@ import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import { isStaffRole, type StaffRole } from "@/lib/staff/auth";
 import { useStaffAuthStore } from "@/stores/staffAuthStore";
+import { useTranslation } from "react-i18next";
 
 function NoAccess() {
+  const { t } = useTranslation("admin");
   const logout = useStaffAuthStore((s) => s.logout);
 
   return (
@@ -11,17 +13,17 @@ function NoAccess() {
       <div className="max-w-sm rounded-2xl border border-gray-100 bg-white p-8 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
         <i className="bi bi-shield-lock text-3xl text-wood" />
         <h1 className="mt-3 text-lg font-medium text-gray-900 dark:text-neutral-100">
-          No access
+          {t("noAccess.title")}
         </h1>
         <p className="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-          This account can't use this panel yet.
+          {t("noAccess.body")}
         </p>
         <button
           type="button"
           onClick={() => logout()}
           className="mt-5 cursor-pointer rounded-xl border border-gray-300 px-5 py-2.5 text-sm text-gray-700 transition hover:bg-gray-100 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
         >
-          Sign out
+          {t("noAccess.signOut")}
         </button>
       </div>
     </div>

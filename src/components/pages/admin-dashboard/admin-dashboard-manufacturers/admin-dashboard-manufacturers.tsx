@@ -2,11 +2,16 @@ import AddManufacturerModal from "@/base/add-manufacturer-modal/add-manufacturer
 import CredentialsDialog from "@/base/credentials-dialog/credentials-dialog";
 import AdminManufacturersHeader from "@/components/admin-dashboard/admin-manufacturers-header/admin-manufacturers-header";
 import AdminManufacturersTable from "@/components/admin-dashboard/admin-manufacturers-table/admin-manufacturers-table";
+import { ApiError } from "@/lib/staff/client";
 import { useAllManufacturersStore } from "@/stores/useAllManufacturersStore";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
+
+const CODES = ["load_failed", "create_failed", "delete_failed"];
 
 const AdminDashboardManufacturers = (): React.ReactElement => {
+  const { t } = useTranslation("admin");
   const [search, setSearch] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [created, setCreated] = useState<{
@@ -28,6 +33,10 @@ const AdminDashboardManufacturers = (): React.ReactElement => {
     fetchManufacturers();
   }, [fetchManufacturers]);
 
+  // The store keeps a code for generic failures and the server's own text for 4xx ones.
+  const errorText = (message: string) =>
+    CODES.includes(message) ? t(`manufacturers.${message}`) : message;
+
   const handleAddManufacturer = async (data: {
     name: string;
     ceoName: string;
@@ -40,7 +49,9 @@ const AdminDashboardManufacturers = (): React.ReactElement => {
       setCreated(credentials); // shown once, so the admin can pass it on
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Could not add the manufacturer.",
+        err instanceof ApiError && err.status < 500
+          ? err.message
+          : t("manufacturers.create_failed"),
       );
     }
   };
@@ -48,7 +59,7 @@ const AdminDashboardManufacturers = (): React.ReactElement => {
   const handleDelete = async (id: string) => {
     await removeManufacturer(id);
     if (!useAllManufacturersStore.getState().error)
-      toast.success("Manufacturer deleted");
+      toast.success(t("manufacturers.deleted"));
   };
 
   const filteredManufacturers = manufacturers.filter((item) =>
@@ -71,7 +82,7 @@ const AdminDashboardManufacturers = (): React.ReactElement => {
           role="alert"
           className="flex items-center justify-between gap-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600 dark:bg-red-950/30 dark:text-red-400"
         >
-          <span>{error}</span>
+          <span>{errorText(error)}</span>
           <div className="flex gap-3">
             <button
               type="button"
@@ -81,13 +92,13 @@ const AdminDashboardManufacturers = (): React.ReactElement => {
               }}
               className="cursor-pointer underline"
             >
-              Try again
+              {t("manufacturers.tryAgain")}
             </button>
             <button
               type="button"
               onClick={clearError}
               className="cursor-pointer"
-              aria-label="Dismiss"
+              aria-label={t("manufacturers.dismiss")}
             >
               <i className="bi bi-x-lg" />
             </button>

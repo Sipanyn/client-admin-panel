@@ -16,16 +16,38 @@ export class ApiError extends Error {
   }
 }
 
-const TOKEN_KEY = "staff_token";
-export const getStaffToken = () => sessionStorage.getItem(TOKEN_KEY);
-export const setStaffToken = (token: string | null) =>
-  token
-    ? sessionStorage.setItem(TOKEN_KEY, token)
-    : sessionStorage.removeItem(TOKEN_KEY);
-
-let unauthorizedHandler: (() => void) | null = null;
+let unauthorizedHandler: (() => void) | null;
 export const setStaffUnauthorizedHandler = (fn: () => void) => {
   unauthorizedHandler = fn;
+};
+
+// The session survives closing the tab and works across tabs. Because the server's staff tokens never
+// expire yet, the client also ends the session itself, 12 hours after sign-in.
+export const TOKEN_KEY = "staff_token";
+const SIGNED_IN_AT_KEY = "staff_signed_in_at";
+const SESSION_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+
+export const getStaffToken = () => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) return null;
+
+  const signedInAt = Number(localStorage.getItem(SIGNED_IN_AT_KEY));
+  if (!signedInAt || Date.now() - signedInAt > SESSION_MAX_AGE_MS) {
+    setStaffToken(null);
+    unauthorizedHandler?.();
+    return null;
+  }
+  return token;
+};
+
+export const setStaffToken = (token: string | null) => {
+  if (token) {
+    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem(SIGNED_IN_AT_KEY, String(Date.now()));
+  } else {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(SIGNED_IN_AT_KEY);
+  }
 };
 
 type Options = {

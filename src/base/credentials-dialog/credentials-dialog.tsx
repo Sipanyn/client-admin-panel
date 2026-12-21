@@ -1,5 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   open: boolean;
@@ -9,6 +10,7 @@ type Props = {
 };
 
 function CopyRow({ label, value }: { label: string; value: string }) {
+  const { t } = useTranslation("admin");
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -27,7 +29,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
       <div className="mt-1 flex items-center gap-2 rounded-xl bg-gray-50 px-3 py-2 dark:bg-neutral-800">
         <code
           dir="ltr"
-          className="min-w-0 flex-1 truncate text-sm text-gray-900 dark:text-neutral-100"
+          className="min-w-0 flex-1 truncate text-start text-sm text-gray-900 dark:text-neutral-100"
         >
           {value}
         </code>
@@ -37,7 +39,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
           className="cursor-pointer rounded-lg px-2 py-1 text-xs text-wood transition hover:bg-wood/10"
         >
           <i className={`bi ${copied ? "bi-check2" : "bi-clipboard"} me-1`} />
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("credentials.copied") : t("credentials.copy")}
         </button>
       </div>
     </div>
@@ -51,6 +53,8 @@ export default function CredentialsDialog({
   email,
   password,
 }: Props) {
+  const { t } = useTranslation("admin");
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -60,19 +64,18 @@ export default function CredentialsDialog({
           className="fixed left-1/2 top-1/2 z-101 w-[calc(100vw-1.5rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-xl outline-none dark:bg-neutral-900"
         >
           <Dialog.Title className="text-lg font-medium text-gray-900 dark:text-neutral-100">
-            Account created
+            {t("credentials.title")}
           </Dialog.Title>
           <p
             id="credentials-note"
             className="mt-1 text-sm text-gray-600 dark:text-neutral-400"
           >
-            This password is shown only now. Send it to the manufacturer through
-            a safe channel. They can't change it themselves yet.
+            {t("credentials.note")}
           </p>
 
           <div className="mt-4 flex flex-col gap-3">
-            <CopyRow label="Email" value={email} />
-            <CopyRow label="Temporary password" value={password} />
+            <CopyRow label={t("credentials.email")} value={email} />
+            <CopyRow label={t("credentials.password")} value={password} />
           </div>
 
           <button
@@ -80,7 +83,7 @@ export default function CredentialsDialog({
             onClick={() => onOpenChange(false)}
             className="mt-6 min-h-11 w-full cursor-pointer rounded-xl bg-linear-to-r from-wood to-wood-dark text-sm font-medium text-white transition hover:opacity-90"
           >
-            Done
+            {t("credentials.done")}
           </button>
         </Dialog.Content>
       </Dialog.Portal>

@@ -14,6 +14,7 @@ import { AdminInboxDropdown } from "@/base/admin-inbox-drop-down/admin-inbox-dro
 import { useAdminProfileStore } from "@/stores/useAdminProfileStore";
 // Import the new optimized store and selector
 import { useAdminNotificationsStore } from "@/stores/useAdminNotificationsStore";
+import LanguageSwitch from "@/base/language-switch/language-switch";
 
 interface HeaderProps {
   onSearch?: (query: string) => void;
@@ -190,6 +191,7 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
       {/* Right: Actions & Profile */}
       <div className="flex items-center gap-3 sm:gap-5">
         <div className="flex items-center gap-1 rounded-xl border border-gray-100 bg-gray-50/70 p-1">
+          <LanguageSwitch />
           {/* Storefront Link */}
           <a
             href="/"

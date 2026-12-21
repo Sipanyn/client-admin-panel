@@ -11,6 +11,8 @@ import { type Dispatch, type SetStateAction } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useStaffAuthStore } from "@/stores/staffAuthStore";
 
+import { useTranslation } from "react-i18next";
+
 type SideMenuProps = {
   sideMenuItemActive: string;
   setSideMenuItemActive: Dispatch<SetStateAction<string>>;
@@ -22,6 +24,7 @@ const AdDashSideBar: React.FC<SideMenuProps> = ({
   isSidebarOpen,
   setIsSidebarOpen,
 }): React.ReactElement => {
+  const { t } = useTranslation("admin");
   const isFa = i18n.language === "fa";
   const navigate = useNavigate();
   const location = useLocation(); // ✅ Get current route
@@ -113,21 +116,24 @@ const AdDashSideBar: React.FC<SideMenuProps> = ({
               )}
             >
               <i
-                title={item.labelKey}
+                title={t(`sidebar.${item.labelKey}`)}
                 className={clx(item.icon, "text-xl shrink-0 cursor-pointer")}
               />
 
               {isSidebarOpen ? (
                 <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
                   <span className="whitespace-nowrap transition-all duration-300 sm:group-hover:translate-x-1.5">
-                    {item.labelKey}
+                    {t(`sidebar.${item.labelKey}`)}
                   </span>
 
                   {hasBadge ? (
                     <span
-                      aria-label={`${badgeCount} unread ${
-                        isInboxItem ? "inbox" : "notification"
-                      } ${badgeCount === 1 ? "item" : "items"}`}
+                      aria-label={t(
+                        isInboxItem
+                          ? "sidebar.unreadInbox"
+                          : "sidebar.unreadNotifications",
+                        { count: badgeCount },
+                      )}
                       className="inline-flex min-w-5 items-center justify-center rounded-full bg-wood-dark px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow-sm"
                     >
                       {badgeCount > 9 ? "9+" : badgeCount}
@@ -136,9 +142,12 @@ const AdDashSideBar: React.FC<SideMenuProps> = ({
                 </div>
               ) : hasBadge ? (
                 <span
-                  aria-label={`${badgeCount} unread ${
-                    isInboxItem ? "inbox" : "notification"
-                  } ${badgeCount === 1 ? "item" : "items"}`}
+                  aria-label={t(
+                    isInboxItem
+                      ? "sidebar.unreadInbox"
+                      : "sidebar.unreadNotifications",
+                    { count: badgeCount },
+                  )}
                   className={clx(
                     "absolute top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-wood-dark px-1 text-[9px] font-bold leading-none text-white shadow-sm",
                     isFa ? "left-2" : "right-2",

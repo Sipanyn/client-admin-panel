@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import {
   ApiError,
+  TOKEN_KEY,
   getStaffToken,
   setStaffToken,
   setStaffUnauthorizedHandler,
@@ -38,7 +39,7 @@ export const useStaffAuthStore = create<State>((set) => ({
         // dropped locally below anyway
       }
       setStaffToken(null);
-      throw new ApiError("This account has no access to the panel.", 403);
+      throw new ApiError("no_access", 403);
     }
 
     set({ user: res.user, isAuthenticated: true });
@@ -76,8 +77,18 @@ export const useStaffAuthStore = create<State>((set) => ({
   },
 }));
 
-// If the API rejects the token, end the session
+// If the API rejects the token, or the 12-hour limit passes, end the session
 setStaffUnauthorizedHandler(() => {
   setStaffToken(null);
   useStaffAuthStore.setState({ user: null, isAuthenticated: false });
+});
+
+// Keep several tabs in step
+window.addEventListener("storage", (event) => {
+  if (event.key !== TOKEN_KEY) return;
+  if (event.newValue === null) {
+    useStaffAuthStore.setState({ user: null, isAuthenticated: false });
+  } else if (!useStaffAuthStore.getState().isAuthenticated) {
+    void useStaffAuthStore.getState().init();
+  }
 });

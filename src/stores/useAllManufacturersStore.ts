@@ -5,6 +5,7 @@ import {
   listVendors,
   type ServerVendor,
 } from "@/lib/staff/vendorApi";
+import { ApiError } from "@/lib/api";
 
 export interface Manufacturer {
   id: string;
@@ -48,8 +49,13 @@ const generatePassword = () => {
   return out;
 };
 
-const messageOf = (err: unknown, fallback: string) =>
-  err instanceof Error ? err.message : fallback;
+const messageOf = (
+  err: unknown,
+  code: "load_failed" | "create_failed" | "delete_failed",
+) =>
+  err instanceof ApiError && err.status >= 400 && err.status < 500
+    ? err.message
+    : code;
 
 interface ManufacturerStore {
   manufacturers: Manufacturer[];
@@ -75,7 +81,7 @@ export const useAllManufacturersStore = create<ManufacturerStore>((set) => ({
       const list = await listVendors();
       set({ manufacturers: list.map(toManufacturer) });
     } catch (err) {
-      set({ error: messageOf(err, "Could not load the manufacturers.") });
+      set({ error: messageOf(err, "load_failed") });
     } finally {
       set({ loading: false });
     }
@@ -102,7 +108,7 @@ export const useAllManufacturersStore = create<ManufacturerStore>((set) => ({
       set((state) => ({ manufacturers: [row, ...state.manufacturers] }));
       return { email: data.email, password };
     } catch (err) {
-      set({ error: messageOf(err, "Could not add the manufacturer.") });
+      set({ error: messageOf(err, "create_failed") });
       throw err;
     }
   },
@@ -116,7 +122,7 @@ export const useAllManufacturersStore = create<ManufacturerStore>((set) => ({
       }));
     } catch (err) {
       // A manufacturer with orders usually can't be deleted.
-      set({ error: messageOf(err, "Could not delete the manufacturer.") });
+      set({ error: messageOf(err, "delete_failed") });
     }
   },
 
