@@ -1,188 +1,152 @@
-// import styles from './admin-ai-settings-content.module.css';
-
+import * as Dialog from "@radix-ui/react-dialog";
+import {
+  Bot,
+  Cloud,
+  Cpu,
+  Feather,
+  Globe,
+  Server,
+  Sparkles,
+  Stars,
+  Zap,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Accordion, { type AccordionItem } from "@/base/accordion/accordion";
-import AdminAiSettingsContentHeader from "@/base/admin-ai-settings-content-header/admin-ai-settings-content-header";
-import { Bot, Eye, EyeOff, Feather, Sparkles, Stars } from "lucide-react";
-import { useState } from "react";
-type AIProviderId =
-  | "deepseek"
-  | "chatgpt"
-  | "gemini"
-  | "claude"
-  | "plus-models";
+import type { AiDriver } from "@/lib/staff/aiProvidersApi";
+import { useAiProvidersStore } from "@/stores/useAiProvidersStore";
+import AiProviderForm from "./ai-provider-form";
+
+const ICONS: Record<AiDriver, { icon: LucideIcon; tone: string }> = {
+  openai: { icon: Sparkles, tone: "bg-emerald-50 text-emerald-600" },
+  gemini: { icon: Stars, tone: "bg-violet-50 text-violet-600" },
+  anthropic: { icon: Feather, tone: "bg-orange-50 text-orange-600" },
+  deepseek: { icon: Bot, tone: "bg-blue-50 text-blue-600" },
+  cloudflare: { icon: Cloud, tone: "bg-amber-50 text-amber-600" },
+  grok: { icon: Zap, tone: "bg-gray-100 text-gray-700" },
+  mistral: { icon: Cpu, tone: "bg-rose-50 text-rose-600" },
+  ollama: { icon: Server, tone: "bg-slate-100 text-slate-700" },
+  openrouter: { icon: Globe, tone: "bg-sky-50 text-sky-600" },
+};
+
+const CODES = ["load_failed"];
+
 const AdminAiSettingsContent = (): React.ReactElement => {
-  const [openItem, setOpenItem] = useState<AIProviderId | null>("deepseek");
-  const [showKey, setShowKey] = useState(false);
-  const items: AccordionItem<AIProviderId>[] = [
-    {
-      id: "deepseek",
-      title: "DeepSeek",
-      subtitle: "Configure DeepSeek API key and workspace settings.",
-      icon: (
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-          <Bot className="h-4 w-4 text-sky-500" />
-        </div>
-      ),
+  const { t } = useTranslation("admin");
+  const { providers, loading, error, fetch, clearError } =
+    useAiProvidersStore();
+  const [openItem, setOpenItem] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
 
-      content: (
-        <div className="space-y-4">
-          <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
-              API Key
-            </label>
-            <div className="relative w-full">
-              <input
-                type={showKey ? "text" : "password"}
-                placeholder="Enter your DeepSeek API key"
-                className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-4 pr-11 text-sm outline-none transition focus:border-gray-400 focus:shadow-sm dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100"
-              />
-              <button
-                type="button"
-                tabIndex={-1} // Avoid interrupting tab navigation flow
-                onClick={() => setShowKey((prev) => !prev)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-neutral-300"
-                aria-label={showKey ? "Hide API key" : "Show API key"}
-              >
-                {showKey ? (
-                  <EyeOff className="h-4 w-4 stroke-[1.75]" />
-                ) : (
-                  <Eye className="h-4 w-4 stroke-[1.75]" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "chatgpt",
-      title: "ChatGPT",
-      subtitle: "Configure OpenAI settings and model credentials.",
-      icon: (
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-          <Sparkles className="h-4 w-4 text-emerald-500" />,
-        </div>
-      ),
+  useEffect(() => {
+    void fetch();
+  }, [fetch]);
 
-      content: (
-        <div className="space-y-4">
-          <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
-              API Key
-            </label>
-            <div className="relative w-full">
-              <input
-                type={showKey ? "text" : "password"}
-                placeholder="Enter your GPT API key"
-                className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-4 pr-11 text-sm outline-none transition focus:border-gray-400 focus:shadow-sm dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100"
-              />
-              <button
-                type="button"
-                tabIndex={-1} // Avoid interrupting tab navigation flow
-                onClick={() => setShowKey((prev) => !prev)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-neutral-300"
-                aria-label={showKey ? "Hide API key" : "Show API key"}
-              >
-                {showKey ? (
-                  <EyeOff className="h-4 w-4 stroke-[1.75]" />
-                ) : (
-                  <Eye className="h-4 w-4 stroke-[1.75]" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "gemini",
-      title: "Gemini",
-      subtitle: "Configure Google Gemini provider settings.",
-      icon: (
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
-          <Stars className="h-4 w-4 text-violet-500" />
-        </div>
-      ),
+  const hasImageProvider = providers.some(
+    (p) => p.driver === "cloudflare" && p.is_active,
+  );
 
-      content: (
-        <div className="space-y-4">
-          <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
-              API Key
-            </label>
-            <div className="relative w-full">
-              <input
-                type={showKey ? "text" : "password"}
-                placeholder="Enter your Gemini API key"
-                className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-4 pr-11 text-sm outline-none transition focus:border-gray-400 focus:shadow-sm dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100"
-              />
-              <button
-                type="button"
-                tabIndex={-1} // Avoid interrupting tab navigation flow
-                onClick={() => setShowKey((prev) => !prev)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-neutral-300"
-                aria-label={showKey ? "Hide API key" : "Show API key"}
-              >
-                {showKey ? (
-                  <EyeOff className="h-4 w-4 stroke-[1.75]" />
-                ) : (
-                  <Eye className="h-4 w-4 stroke-[1.75]" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "claude",
-      title: "Claude",
-      subtitle: "Configure Anthropic Claude API settings.",
+  const items: AccordionItem<string>[] = providers.map((p) => {
+    const { icon: Icon, tone } = ICONS[p.driver] ?? ICONS.openai;
+    return {
+      id: String(p.id),
+      title: p.name,
+      subtitle: `${t(`ai.driverNames.${p.driver}`)}${p.model ? ` · ${p.model}` : ""}`,
       icon: (
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
-          <Feather className="h-5 w-5" />
+        <div
+          className={`flex h-11 w-11 items-center justify-center rounded-xl ${tone}`}
+        >
+          <Icon className="h-5 w-5" />
         </div>
       ),
-
+      // Remounts when the server changes the default/active flags, so the form shows the new values.
       content: (
-        <div className="space-y-4">
-          <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
-              API Key
-            </label>
-            <div className="relative w-full">
-              <input
-                type={showKey ? "text" : "password"}
-                placeholder="Enter your Claude API key"
-                className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-4 pr-11 text-sm outline-none transition focus:border-gray-400 focus:shadow-sm dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100"
-              />
-              <button
-                type="button"
-                tabIndex={-1} // Avoid interrupting tab navigation flow
-                onClick={() => setShowKey((prev) => !prev)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-neutral-300"
-                aria-label={showKey ? "Hide API key" : "Show API key"}
-              >
-                {showKey ? (
-                  <EyeOff className="h-4 w-4 stroke-[1.75]" />
-                ) : (
-                  <Eye className="h-4 w-4 stroke-[1.75]" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
+        <AiProviderForm
+          key={`${p.id}-${p.is_active}-${p.is_default}`}
+          provider={p}
+        />
       ),
-    },
-  ];
+    };
+  });
+
   return (
     <div className="flex flex-col gap-4">
-      <AdminAiSettingsContentHeader />
-      <Accordion
-        items={items}
-        openItem={openItem}
-        onToggle={(id) => setOpenItem(openItem === id ? null : id)}
-      />
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-neutral-100">
+            {t("ai.title")}
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm text-gray-500 dark:text-neutral-400">
+            {t("ai.subtitle")}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setAdding(true)}
+          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-linear-to-r from-wood to-wood-dark px-5 text-sm font-medium text-white transition hover:opacity-90"
+        >
+          <i className="bi bi-plus-lg" />
+          {t("ai.add")}
+        </button>
+      </div>
+
+      {!loading && !hasImageProvider && (
+        <p className="rounded-xl bg-amber-50 px-4 text-sm text-amber-800 dark:bg-amber-950/20 dark:text-amber-300">
+          <i className="bi bi-exclamation-triangle me-2" />
+          {t("ai.noImageProvider")}
+        </p>
+      )}
+
+      {error && (
+        <div
+          role="alert"
+          className="flex items-center justify-between gap-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600 dark:bg-red-950/30 dark:text-red-400"
+        >
+          <span>{CODES.includes(error) ? t(`ai.${error}`) : error}</span>
+          <button
+            type="button"
+            onClick={() => {
+              clearError();
+              void fetch();
+            }}
+            className="cursor-pointer underline"
+          >
+            {t("ai.tryAgain")}
+          </button>
+        </div>
+      )}
+
+      {loading && providers.length === 0 ? (
+        <div className="flex justify-center rounded-2xl bg-white p-6 dark:bg-neutral-800">
+          <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-wood-dark" />
+        </div>
+      ) : providers.length === 0 ? (
+        <p className="rounded-2xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500 dark:border-neutral-700">
+          {t("ai.empty")}
+        </p>
+      ) : (
+        <Accordion
+          items={items}
+          openItem={openItem}
+          onToggle={(id) => setOpenItem(openItem === id ? null : id)}
+        />
+      )}
+
+      <Dialog.Root open={adding} onOpenChange={setAdding}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-100 bg-black/50 backdrop-blur-sm" />
+          <Dialog.Content
+            aria-describedby={undefined}
+            className="fixed left-1/2 top-1/2 z-101 max-h-[90vh] w-[calc(100vw-1.5rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-white p-6 shadow-xl outline-none dark:bg-neutral-900"
+          >
+            <Dialog.Title className="mb-4 text-lg font-medium text-gray-900 dark:text-neutral-100">
+              {t("ai.addTitle")}
+            </Dialog.Title>
+            <AiProviderForm onSaved={() => setAdding(false)} />
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </div>
   );
 };

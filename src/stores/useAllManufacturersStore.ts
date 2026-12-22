@@ -6,6 +6,7 @@ import {
   type ServerVendor,
 } from "@/lib/staff/vendorApi";
 import { ApiError } from "@/lib/api";
+import { generatePassword } from "@/lib/staff/password";
 
 export interface Manufacturer {
   id: string;
@@ -36,18 +37,6 @@ const toManufacturer = (v: ServerVendor): Manufacturer => ({
   status: v.status,
   ordersCount: v.orders_count ?? 0,
 });
-
-// A random password without look-alike characters. The manufacturer can't change it themselves yet.
-const generatePassword = () => {
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
-  const limit = 256 - (256 % alphabet.length); // avoids a biased pick
-  let out = "";
-  while (out.length < 14) {
-    const byte = crypto.getRandomValues(new Uint8Array(1))[0];
-    if (byte < limit) out += alphabet[byte % alphabet.length];
-  }
-  return out;
-};
 
 const messageOf = (
   err: unknown,
