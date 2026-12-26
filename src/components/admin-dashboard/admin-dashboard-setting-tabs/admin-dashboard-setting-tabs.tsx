@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { clx } from "@/utlities/clx";
 import { settingsTabs } from "@/constants/settingsTabs ";
 import AdminAiSettingsContent from "../admin-ai-settings-content/admin-ai-settings-content";
+import AdminMediaSettingsContent from "../admin-media-settings-content/admin-media-settings-content";
 
 const AdDashSettingTabs: React.FC = (): React.ReactElement => {
   const { t } = useTranslation("admin");
@@ -30,6 +31,7 @@ const AdDashSettingTabs: React.FC = (): React.ReactElement => {
 
       <div className="pt-4">
         {activeTab === "Ai" && <AdminAiSettingsContent />}
+        {activeTab === "media" && <AdminMediaSettingsContent />}
       </div>
     </div>
   );

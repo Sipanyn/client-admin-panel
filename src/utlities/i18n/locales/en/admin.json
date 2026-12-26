@@ -109,11 +109,20 @@
       "payment": "Payment gateway",
       "notifications": "Notifications",
       "fees-wallet": "Fees & wallet",
-      "Ai": "AI"
+      "Ai": "AI",
+      "media": "Media"
     },
     "soon": "This section isn't available yet.",
     "title": "Settings",
     "subtitle": "Manage AI providers and media settings."
+  },
+  "media": {
+    "label": "Media base URL",
+    "hint": "Uploaded images are served from this address. A wrong value can break them.",
+    "save": "Save",
+    "saved": "Media settings saved",
+    "saveFailed": "Could not save",
+    "loadFailed": "Could not load media settings"
   },
   "ai": {
     "title": "AI providers",
