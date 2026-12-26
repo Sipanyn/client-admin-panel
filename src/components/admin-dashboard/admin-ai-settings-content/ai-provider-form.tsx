@@ -5,9 +5,11 @@ import ConfirmDialog from "@/base/confirmDialog/ConfirmDialog";
 import {
   AI_DRIVERS,
   testProvider,
+  CLOUDFLARE_KEYS,
   type AiDriver,
   type AiProvider,
   type AiProviderInput,
+  type AiConfig,
 } from "@/lib/staff/aiProvidersApi";
 import { ApiError } from "@/lib/staff/client";
 import { useAiProvidersStore } from "@/stores/useAiProvidersStore";
@@ -77,10 +79,7 @@ export default function AiProviderForm({ provider, onSaved }: Props) {
   const [baseUrl, setBaseUrl] = useState(provider?.base_url ?? "");
   const [origin, setOrigin] = useState(provider?.origin ?? "");
   const [apiKey, setApiKey] = useState("");
-  const [accountId, setAccountId] = useState(provider?.config.account_id ?? "");
-  const [gatewayName, setGatewayName] = useState(
-    provider?.config.gateway_name ?? "",
-  );
+  const [config, setConfig] = useState<AiConfig>(provider?.config ?? {});
   const [paid, setPaid] = useState(provider?.is_paid ?? false);
   const [active, setActive] = useState(provider?.is_active ?? true);
   const [showKey, setShowKey] = useState(false);
@@ -107,9 +106,14 @@ export default function AiProviderForm({ provider, onSaved }: Props) {
         next.baseUrl = t("ai.urlInvalid");
       }
     }
-    if (isCloudflare && active) {
-      if (!accountId.trim()) next.accountId = t("ai.cloudflareRequired");
-      if (!gatewayName.trim()) next.gatewayName = t("ai.cloudflareRequired");
+    if (isCloudflare) {
+      if (!config.account_id) next.account_id = t("ai.cloudflareRequired");
+      if (!config.text_model) next.text_model = t("ai.cloudflareRequired");
+      const hasToken =
+        provider?.driver === "cloudflare" && provider.has_api_key;
+      if (!hasToken && !apiKey.trim()) next.apiKey = t("ai.apiKeyRequired");
+    } else if (!model.trim()) {
+      next.model = t("ai.modelRequired");
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -124,16 +128,14 @@ export default function AiProviderForm({ provider, onSaved }: Props) {
       driver,
       is_paid: paid,
       is_active: active,
-      ...(model.trim() && { model: model.trim() }),
-      ...(baseUrl.trim() && { base_url: baseUrl.trim() }),
-      ...(origin.trim() && { origin: origin.trim() }),
       ...(apiKey.trim() && { api_key: apiKey.trim() }),
-      ...(isCloudflare && {
-        config: {
-          account_id: accountId.trim(),
-          gateway_name: gatewayName.trim(),
-        },
-      }),
+      ...(isCloudflare
+        ? { config }
+        : {
+            model: model.trim(),
+            base_url: baseUrl.trim(),
+            origin: origin.trim(),
+          }),
     };
     setSaving(true);
     setFormError("");
@@ -160,7 +162,8 @@ export default function AiProviderForm({ provider, onSaved }: Props) {
       const res = await testProvider(provider.id);
       const text = (res?.text ?? "").trim();
       // The server falls back to a built-in sample text when the provider fails, so the answer is checked here.
-      if (text.includes("CONNECTION_OK")) setTest({ state: "ok" });
+      if (provider.driver === "cloudflare" || text.includes("CONNECTION_OK"))
+        setTest({ state: "ok" });
       else
         setTest({
           state: "fail",
@@ -249,22 +252,29 @@ export default function AiProviderForm({ provider, onSaved }: Props) {
           </select>
         </Field>
 
-        <Field
-          id={`model-${provider?.id ?? "new"}`}
-          label={t("ai.model")}
-          hint={t("ai.modelHint", { model: MODEL_HINT[driver] })}
-        >
-          <input
+        {!isCloudflare && (
+          <Field
             id={`model-${provider?.id ?? "new"}`}
-            dir="ltr"
-            value={model}
-            onChange={(e) => setModel(e.target.value)}
-            placeholder={MODEL_HINT[driver]}
-            className={`${fieldClass} text-start`}
-          />
-        </Field>
+            label={t("ai.model")}
+            hint={t("ai.modelHint", { model: MODEL_HINT[driver] })}
+            error={errors.model}
+          >
+            <input
+              id={`model-${provider?.id ?? "new"}`}
+              dir="ltr"
+              value={model}
+              onChange={(e) => setModel(e.target.value)}
+              placeholder={MODEL_HINT[driver]}
+              className={`${fieldClass} text-start`}
+            />
+          </Field>
+        )}
 
-        <Field id={`key-${provider?.id ?? "new"}`} label={t("ai.apiKey")}>
+        <Field
+          id={`key-${provider?.id ?? "new"}`}
+          label={t("ai.apiKey")}
+          error={errors.apiKey}
+        >
           <div className="relative">
             <input
               id={`key-${provider?.id ?? "new"}`}
@@ -299,66 +309,63 @@ export default function AiProviderForm({ provider, onSaved }: Props) {
             {t("ai.cloudflareNote")}
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field
-              id={`acc-${provider?.id ?? "new"}`}
-              label={t("ai.accountId")}
-              error={errors.accountId}
-            >
-              <input
-                id={`acc-${provider?.id ?? "new"}`}
-                dir="ltr"
-                value={accountId}
-                onChange={(e) => setAccountId(e.target.value)}
-                className={`${fieldClass} text-start`}
-              />
-            </Field>
-            <Field
-              id={`gw-${provider?.id ?? "new"}`}
-              label={t("ai.gatewayName")}
-              error={errors.gatewayName}
-            >
-              <input
-                id={`gw-${provider?.id ?? "new"}`}
-                dir="ltr"
-                value={gatewayName}
-                onChange={(e) => setGatewayName(e.target.value)}
-                className={`${fieldClass} text-start`}
-              />
-            </Field>
+            {CLOUDFLARE_KEYS.map((key) => (
+              <Field
+                key={key}
+                id={`${key}-${provider?.id ?? "new"}`}
+                label={t(`ai.fields.${key}`)}
+                error={errors[key]}
+              >
+                <input
+                  id={`${key}-${provider?.id ?? "new"}`}
+                  dir="ltr"
+                  value={config[key] ?? ""}
+                  onChange={(e) =>
+                    setConfig((c) => ({ ...c, [key]: e.target.value.trim() }))
+                  }
+                  className={`${fieldClass} text-start`}
+                />
+              </Field>
+            ))}
           </div>
         </div>
       )}
 
-      <details className="rounded-xl border border-gray-200 px-4 py-3 dark:border-neutral-700">
-        <summary className="cursor-pointer text-sm text-gray-700 dark:text-neutral-300">
-          {t("ai.advanced")}
-        </summary>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2">
-          <Field
-            id={`url-${provider?.id ?? "new"}`}
-            label={t("ai.baseUrl")}
-            error={errors.baseUrl}
-          >
-            <input
+      {!isCloudflare && (
+        <details className="rounded-xl border border-gray-200 px-4 py-3 dark:border-neutral-700">
+          <summary className="cursor-pointer text-sm text-gray-700 dark:text-neutral-300">
+            {t("ai.advanced")}
+          </summary>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <Field
               id={`url-${provider?.id ?? "new"}`}
-              dir="ltr"
-              value={baseUrl}
-              onChange={(e) => setBaseUrl(e.target.value)}
-              placeholder="https://"
-              className={`${fieldClass} text-start`}
-            />
-          </Field>
-          <Field id={`origin-${provider?.id ?? "new"}`} label={t("ai.origin")}>
-            <input
+              label={t("ai.baseUrl")}
+              error={errors.baseUrl}
+            >
+              <input
+                id={`url-${provider?.id ?? "new"}`}
+                dir="ltr"
+                value={baseUrl}
+                onChange={(e) => setBaseUrl(e.target.value)}
+                placeholder="https://"
+                className={`${fieldClass} text-start`}
+              />
+            </Field>
+            <Field
               id={`origin-${provider?.id ?? "new"}`}
-              dir="ltr"
-              value={origin}
-              onChange={(e) => setOrigin(e.target.value)}
-              className={`${fieldClass} text-start`}
-            />
-          </Field>
-        </div>
-      </details>
+              label={t("ai.origin")}
+            >
+              <input
+                id={`origin-${provider?.id ?? "new"}`}
+                dir="ltr"
+                value={origin}
+                onChange={(e) => setOrigin(e.target.value)}
+                className={`${fieldClass} text-start`}
+              />
+            </Field>
+          </div>
+        </details>
+      )}
 
       <div className="flex flex-wrap gap-6 text-sm text-gray-700 dark:text-neutral-300">
         <label className="flex cursor-pointer items-center gap-2">

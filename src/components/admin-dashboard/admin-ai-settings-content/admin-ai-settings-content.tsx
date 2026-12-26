@@ -44,7 +44,7 @@ const AdminAiSettingsContent = (): React.ReactElement => {
   }, [fetch]);
 
   const hasImageProvider = providers.some(
-    (p) => p.driver === "cloudflare" && p.is_active,
+    (p) => p.driver === "cloudflare" && p.is_active && p.is_default,
   );
 
   const items: AccordionItem<string>[] = providers.map((p) => {

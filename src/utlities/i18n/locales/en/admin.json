@@ -119,14 +119,14 @@
     "add": "Add provider",
     "addTitle": "Add an AI provider",
     "empty": "No AI providers yet. Add one to turn the assistant on.",
-    "noImageProvider": "There is no active Cloudflare provider, so AI design images won't work until one is added and active.",
+    "noImageProvider": "The default provider must be Cloudflare for AI design images to work.",
     "badgeDefault": "Default",
     "badgeInactive": "Inactive",
     "badgeNoKey": "No key",
     "name": "Name",
     "driver": "Service",
     "model": "Model",
-    "modelHint": "Leave empty to use the default ({{model}}).",
+    "modelHint": "Example: {{model}}",
     "apiKey": "API key",
     "keyPlaceholder": "Paste the API key",
     "keySaved": "Saved. Leave empty to keep it.",
@@ -149,7 +149,7 @@
     "testFail": "The provider didn't answer as expected.",
     "testInactive": "Activate the provider first.",
     "testReply": "Reply: {{text}}",
-    "cloudflareTestHint": "This checks the text gateway. Image generation is only proven by creating a design.",
+    "cloudflareTestHint": "This test only checks the token; it does not verify image generation.",
     "makeDefault": "Make default",
     "deleteProvider": "Delete",
     "confirmDelete": "Delete this provider? The design assistant stops using it.",
@@ -175,7 +175,17 @@
       "mistral": "Mistral",
       "ollama": "Ollama (self-hosted)",
       "openrouter": "OpenRouter"
-    }
+    },
+    "fields": {
+      "account_id": "Account ID",
+      "gateway_id": "Gateway ID",
+      "text_model": "Text model",
+      "vision_model": "Vision model",
+      "image_model": "Image model",
+      "background_removal_model": "Background removal model"
+    },
+    "apiKeyRequired": "API key is required",
+    "modelRequired": "Model is required"
   },
   "users": {
     "title": "Users",
