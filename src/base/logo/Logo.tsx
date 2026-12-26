@@ -1,16 +1,18 @@
+import { Link } from "react-router-dom";
+
 function Logo() {
   return (
-    <div
-      dir="ltr"
-      className="flex items-center justify-start gap-2 select-none text-sm"
+    <Link
+      to="/"
+      aria-label="BehCraft home"
+      className="flex min-h-11 shrink-0 items-center transition-opacity hover:opacity-80"
     >
-      <div className="rounded-md border-2 border-wood-dark px-3 py-1 font-bold text-wood sm:tracking-widest">
-        BEH
-      </div>
-      <span className="font-bold text-wood sm:text-4xl sm:tracking-widest">
-        CRAFT
-      </span>
-    </div>
+      <img
+        src="/logo/BehCraft.svg"
+        alt="BehCraft"
+        className="h-8 w-auto sm:h-9"
+      />
+    </Link>
   );
 }
 
