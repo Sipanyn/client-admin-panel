@@ -29,13 +29,7 @@ const AdDashSettingTabs: React.FC = (): React.ReactElement => {
       </div>
 
       <div className="pt-4">
-        {activeTab === "Ai" ? (
-          <AdminAiSettingsContent />
-        ) : (
-          <p className="py-10 text-center text-sm text-gray-500 dark:text-neutral-400">
-            {t("settings.soon")}
-          </p>
-        )}
+        {activeTab === "Ai" && <AdminAiSettingsContent />}
       </div>
     </div>
   );

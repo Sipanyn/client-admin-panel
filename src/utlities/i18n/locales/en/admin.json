@@ -111,7 +111,9 @@
       "fees-wallet": "Fees & wallet",
       "Ai": "AI"
     },
-    "soon": "This section isn't available yet."
+    "soon": "This section isn't available yet.",
+    "title": "Settings",
+    "subtitle": "Manage AI providers and media settings."
   },
   "ai": {
     "title": "AI providers",
