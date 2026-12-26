@@ -1,0 +1,49 @@
+import type { Order, OrderStatus } from "@/stores/useAllOrdersStore";
+import { staffApi } from "./client";
+
+// The UI spells it "cancelled", the backend "canceled".
+const STATUS: Record<string, OrderStatus> = { canceled: "cancelled" };
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const toOrder = (o: any): Order => {
+  const status = (STATUS[o.status] ?? o.status) as OrderStatus;
+  return {
+    id: String(o.id),
+    orderNumber: o.order_code,
+    customer: {
+      name: o.customer?.name ?? "-",
+      phone: o.customer?.phone ?? "-",
+      email: o.customer?.email,
+    },
+    items: (o.items ?? []).map((i: any, index: number) => ({
+      id: String(index),
+      productId: String(i.product_id ?? ""),
+      productName: i.product_name ?? "-",
+      productImage: o.design_image ?? undefined,
+      sku: String(i.product_id ?? "-"),
+      quantity: Number(i.quantity),
+      price: Number(i.price),
+      total: Number(i.price) * Number(i.quantity),
+    })),
+    status,
+    paymentStatus: ["paid", "failed", "refunded"].includes(o.payment_status)
+      ? o.payment_status
+      : "unpaid",
+    shippingStatus:
+      status === "shipped" || status === "delivered" || status === "returned"
+        ? status
+        : "not_shipped",
+    subtotal: 0,
+    discount: 0,
+    shippingCost: 0,
+    tax: 0,
+    total: Number(o.total_amount) || 0,
+    notes: [o.description, o.dimensions, o.material]
+      .filter(Boolean)
+      .join(" | "),
+    createdAt: o.date,
+  };
+};
+
+export const listOrders = async () =>
+  (await staffApi.get<any[]>("/admin/orders")).map(toOrder);

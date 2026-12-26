@@ -2,6 +2,7 @@ import React from "react";
 import CustomSelect, {
   type SelectOption,
 } from "@/base/custom-select/custom-select";
+import { useTranslation } from "react-i18next";
 
 export interface FilterField {
   key: string;
@@ -28,6 +29,8 @@ export default function FiltersBar({
   const hasActiveFilters = filters.some(
     (f) => f.value && f.value !== "" && f.value !== "all",
   );
+
+  const { t } = useTranslation("admin");
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white p-4 shadow-sm">
@@ -62,7 +65,7 @@ export default function FiltersBar({
             onClick={onClear}
             className="h-11 px-3 text-sm font-medium text-red-600 transition hover:bg-red-50 rounded-xl"
           >
-            Clear Filters
+            {t("clearFilters")}
           </button>
         )}
       </div>

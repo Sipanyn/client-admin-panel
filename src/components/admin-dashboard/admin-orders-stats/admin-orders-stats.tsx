@@ -1,5 +1,4 @@
-// import styles from './admin-orders-stats.module.css';
-
+import { useTranslation } from "react-i18next";
 import type { Order } from "@/stores/useAllOrdersStore";
 
 interface OrdersStatsProps {
@@ -11,6 +10,7 @@ function formatCurrency(value: number) {
 }
 
 export default function AdminOrdersStats({ orders }: OrdersStatsProps) {
+  const { t } = useTranslation("admin");
   const totalOrders = orders.length;
   const pendingOrders = orders.filter((o) => o.status === "pending").length;
   const deliveredOrders = orders.filter((o) => o.status === "delivered").length;
@@ -21,13 +21,33 @@ export default function AdminOrdersStats({ orders }: OrdersStatsProps) {
     .reduce((sum, order) => sum + order.total, 0);
 
   const cards = [
-    { label: "Total Orders", value: totalOrders, icon: "bi bi-bag-check" },
-    { label: "Pending", value: pendingOrders, icon: "bi bi-hourglass-split" },
-    { label: "Paid", value: paidOrders, icon: "bi bi-credit-card" },
-    { label: "Delivered", value: deliveredOrders, icon: "bi bi-truck" },
-    { label: "Cancelled", value: cancelledOrders, icon: "bi bi-x-circle" },
     {
-      label: "Revenue",
+      label: t("orders.stats.total"),
+      value: totalOrders,
+      icon: "bi bi-bag-check",
+    },
+    {
+      label: t("orders.stats.pending"),
+      value: pendingOrders,
+      icon: "bi bi-hourglass-split",
+    },
+    {
+      label: t("orders.stats.paid"),
+      value: paidOrders,
+      icon: "bi bi-credit-card",
+    },
+    {
+      label: t("orders.stats.delivered"),
+      value: deliveredOrders,
+      icon: "bi bi-truck",
+    },
+    {
+      label: t("orders.stats.cancelled"),
+      value: cancelledOrders,
+      icon: "bi bi-x-circle",
+    },
+    {
+      label: t("orders.stats.revenue"),
       value: formatCurrency(revenue),
       icon: "bi bi-cash-stack",
     },

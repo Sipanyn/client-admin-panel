@@ -196,6 +196,73 @@
     "apiKeyRequired": "وارد کردن کلید API الزامی است",
     "modelRequired": "انتخاب مدل الزامی است"
   },
+  "clearFilters": "حذف فیلترها",
+  "orders": {
+    "title": "سفارش‌ها",
+    "subtitle": "پیگیری خریدهای مشتریان، وضعیت پرداخت و روند تحویل.",
+    "search": "جستجو با شماره سفارش، مشتری، تلفن...",
+    "refresh": "بروزرسانی",
+    "empty": "سفارشی با این فیلترها پیدا نشد.",
+    "loadFailed": "دریافت سفارش‌ها ناموفق بود",
+    "view": "مشاهده جزئیات سفارش",
+    "close": "بستن",
+    "notes": "یادداشت‌ها",
+    "stats": {
+      "total": "کل سفارش‌ها",
+      "pending": "در انتظار",
+      "paid": "پرداخت شده",
+      "delivered": "تحویل شده",
+      "cancelled": "لغو شده",
+      "revenue": "درآمد"
+    },
+    "filters": {
+      "status": "وضعیت سفارش",
+      "payment": "وضعیت پرداخت",
+      "date": "تاریخ",
+      "sort": "مرتب‌سازی"
+    },
+    "status": {
+      "all": "همه وضعیت‌ها",
+      "pending": "در انتظار",
+      "confirmed": "تأیید شده",
+      "in_production": "در حال تولید",
+      "quality_check": "کنترل کیفیت",
+      "shipped": "ارسال شده",
+      "delivered": "تحویل شده",
+      "cancelled": "لغو شده",
+      "returned": "مرجوع شده"
+    },
+    "paymentStatus": {
+      "all": "همه پرداخت‌ها",
+      "unpaid": "پرداخت نشده",
+      "paid": "پرداخت شده",
+      "failed": "ناموفق",
+      "refunded": "بازپرداخت شده"
+    },
+    "dates": {
+      "all": "همه زمان‌ها",
+      "today": "امروز",
+      "last_7_days": "۷ روز گذشته",
+      "last_30_days": "۳۰ روز گذشته",
+      "this_month": "این ماه"
+    },
+    "sorts": {
+      "newest": "جدیدترین",
+      "oldest": "قدیمی‌ترین",
+      "highest_total": "بیشترین مبلغ",
+      "lowest_total": "کمترین مبلغ"
+    },
+    "columns": {
+      "order": "سفارش",
+      "customer": "مشتری",
+      "date": "تاریخ",
+      "items": "اقلام",
+      "total": "مبلغ",
+      "payment": "پرداخت",
+      "status": "وضعیت",
+      "actions": "عملیات"
+    }
+  },
   "users": {
     "title": "کاربران",
     "tabCustomers": "مشتریان",

@@ -198,6 +198,73 @@
     "apiKeyRequired": "API key is required",
     "modelRequired": "Model is required"
   },
+  "clearFilters": "Clear filters",
+  "orders": {
+    "title": "Orders",
+    "subtitle": "Track customer purchases, payments and delivery progress.",
+    "search": "Search by order number, customer, phone...",
+    "refresh": "Refresh",
+    "empty": "No orders match the selected filters.",
+    "loadFailed": "Could not load orders",
+    "view": "View order details",
+    "close": "Close",
+    "notes": "Notes",
+    "stats": {
+      "total": "Total orders",
+      "pending": "Pending",
+      "paid": "Paid",
+      "delivered": "Delivered",
+      "cancelled": "Canceled",
+      "revenue": "Revenue"
+    },
+    "filters": {
+      "status": "Order status",
+      "payment": "Payment status",
+      "date": "Date",
+      "sort": "Sort by"
+    },
+    "status": {
+      "all": "All statuses",
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "in_production": "In production",
+      "quality_check": "Quality check",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Canceled",
+      "returned": "Returned"
+    },
+    "paymentStatus": {
+      "all": "All payments",
+      "unpaid": "Unpaid",
+      "paid": "Paid",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "dates": {
+      "all": "All time",
+      "today": "Today",
+      "last_7_days": "Last 7 days",
+      "last_30_days": "Last 30 days",
+      "this_month": "This month"
+    },
+    "sorts": {
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "highest_total": "Highest total",
+      "lowest_total": "Lowest total"
+    },
+    "columns": {
+      "order": "Order",
+      "customer": "Customer",
+      "date": "Date",
+      "items": "Items",
+      "total": "Total",
+      "payment": "Payment",
+      "status": "Status",
+      "actions": "Actions"
+    }
+  },
   "users": {
     "title": "Users",
     "tabCustomers": "Customers",
