@@ -1,13 +1,13 @@
 import Logo from "@/base/logo/Logo";
 import styles from "./admin-dashboard-header.module.css";
 
-import { useGroupedSearchItems } from "@/hooks/useGroupedSearchItems ";
 import { clx } from "@/utlities/clx";
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useStaffAuthStore } from "@/stores/staffAuthStore";
 import LanguageSwitch from "@/base/language-switch/language-switch";
+import { adminDashboardSearchItems } from "@/constants/adminDashboardSearchItems";
 
 // The storefront lives on the main domain; "/" here is the admin itself.
 const STOREFRONT_URL =
@@ -84,7 +84,20 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
     navigate("/login", { replace: true });
   };
 
-  const { filteredItems, groupedItems } = useGroupedSearchItems(searchQuery);
+  const query = searchQuery.trim().toLowerCase();
+  const results = adminDashboardSearchItems
+    .map((item) => {
+      const key = item.path.split("/").pop()!;
+      return {
+        ...item,
+        key,
+        label: t(`sidebar.${key}`),
+        desc: t(`search.${key}`),
+      };
+    })
+    .filter((i) =>
+      `${i.label} ${i.desc} ${i.key}`.toLowerCase().includes(query),
+    );
 
   return (
     <header className="w-full h-16 bg-white border-b border-gray-100 px-6 flex items-center justify-between sticky top-0 z-40 select-none">
@@ -99,7 +112,7 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
       {/* Left: Search Bar */}
       <div className="relative w-80 max-w-md">
         <form onSubmit={handleSearchSubmit} className="relative">
-          <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+          <div className="absolute inset-y-0 inset-s-3 flex items-center pointer-events-none">
             <i className="bi bi-search text-gray-400 text-sm"></i>
           </div>
           <input
@@ -137,39 +150,31 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
                 styles.custom_scrollBar,
               )}
             >
-              {filteredItems.length > 0 ? (
-                Object.entries(groupedItems).map(([category, items]) => (
-                  <div key={category}>
-                    <div className="px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-wood-dark">
-                      {category}
-                    </div>
-                    {items.map((item, index) => (
-                      <button
-                        key={`${category}-${index}`}
-                        type="button"
-                        onClick={() => {
-                          navigate(item.path);
-                          setIsSearchOpen(false);
-                        }}
-                        className="w-full flex items-center gap-3 px-4 py-3 text-start hover:bg-wood-dark transition-colors cursor-pointer group"
-                      >
-                        <i
-                          className={`${item.icon} text-gray-400 group-hover:text-white`}
-                        ></i>
-                        <div>
-                          <p className="text-sm font-medium text-gray-800 group-hover:text-white">
-                            {item.label}
-                          </p>
-                          <p className="text-xs text-gray-500 group-hover:text-white">
-                            {item.desc}
-                          </p>
-                        </div>
-                      </button>
-                    ))}
+              {results.map((item) => (
+                <button
+                  key={item.path}
+                  type="button"
+                  onClick={() => {
+                    navigate(item.path);
+                    setIsSearchOpen(false);
+                  }}
+                  className="group flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start hover:bg-wood-dark"
+                >
+                  <i
+                    className={`${item.icon} text-gray-400 group-hover:text-white`}
+                  />
+                  <div>
+                    <p className="text-sm font-medium text-gray-800 group-hover:text-white">
+                      {item.label}
+                    </p>
+                    <p className="text-xs text-gray-500 group-hover:text-white">
+                      {item.desc}
+                    </p>
                   </div>
-                ))
-              ) : (
-                <div className="px-4 py-6 text-sm text-gray-500 text-center">
+                </button>
+              ))}
+              {results.length === 0 && (
+                <div className="px-4 py-6 text-center text-sm text-gray-500">
                   {t("header.noResults")}
                 </div>
               )}
@@ -192,7 +197,7 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
             aria-label={t("header.viewStorefront")}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-white hover:text-wood-dark hover:shadow-sm"
           >
-            <i className="bi bi-globe2 text-[1.05rem]" />
+            <i className="bi bi-shop text-[1.05rem]" />
           </a>
         </div>
 
@@ -219,7 +224,7 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
                 className="h-9 w-9 rounded-full object-cover ring-2 ring-gray-100"
               />
             ) : (
-              <span className="flex h-9 p-9 items-center justify-center rounded-full bg-wood text-xs font-semibold text-white ring-2 ring-gray-100">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-wood text-xs font-semibold text-white ring-2 ring-gray-100">
                 {initialsOf(name)}
               </span>
             )}
@@ -271,8 +276,7 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
                 }}
                 className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-start text-gray-600 hover:bg-gray-50 hover:text-wood-dark cursor-pointer"
               >
-                <i className="bi bi-gear text-base" />{" "}
-                {t("header.accountSettings")}
+                <i className="bi bi-gear text-base" /> {t("sidebar.settings")}
               </button>
               <div className="my-1.5 border-t border-gray-100" />
               <button

@@ -1,5 +1,6 @@
 {
   "language": { "toFa": "فارسی", "toEn": "English" },
+
   "login": {
     "title": "Admin sign in",
     "subtitle": "Use your staff account to open the panel.",
@@ -22,6 +23,16 @@
     "title": "No access",
     "body": "This account can't use this panel yet.",
     "signOut": "Sign out"
+  },
+  "search": {
+    "dashboard": "Overview and activity",
+    "orders": "View and manage orders",
+    "users": "Manage customers and staff",
+    "manufacturers": "Manage manufacturers",
+    "disputes": "Review and resolve disputes",
+    "materials": "Add and edit materials",
+    "shipping": "Manage shipping rates",
+    "settings": "AI and media settings"
   },
   "sidebar": {
     "dashboard": "Dashboard",
