@@ -83,7 +83,10 @@
     "save": "ذخیره",
     "saving": "در حال ذخیره...",
     "updated": "تولیدکننده ویرایش شد",
-    "updateFailed": "ویرایش انجام نشد"
+    "updateFailed": "ویرایش انجام نشد",
+    "pageTitle": "تولیدکنندگان",
+    "pageSubtitle": "مدیریت تولیدکنندگان و اطلاعات تماس آن‌ها.",
+    "searchPlaceholder": "جستجوی تولیدکنندگان..."
   },
   "credentials": {
     "title": "حساب ایجاد شد",
@@ -346,7 +349,11 @@
       "save": "ذخیره",
       "update": "به‌روزرسانی",
       "saving": "در حال ذخیره…"
-    }
+    },
+    "pageTitle": "کاربران",
+    "pageSubtitle": "مدیریت کاربران و دسترسی آن‌ها.",
+    "searchPlaceholder": "جستجوی کاربران...",
+    "addButton": "افزودن کاربر"
   },
   "disputes": {
     "title": "اختلافات",

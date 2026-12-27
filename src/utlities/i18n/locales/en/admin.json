@@ -86,7 +86,10 @@
     "save": "Save",
     "saving": "Saving...",
     "updated": "Manufacturer updated",
-    "updateFailed": "Could not update"
+    "updateFailed": "Could not update",
+    "pageTitle": "Manufacturers",
+    "pageSubtitle": "Manage manufacturers and their contact details.",
+    "searchPlaceholder": "Search manufacturers..."
   },
   "credentials": {
     "title": "Account created",
@@ -349,7 +352,11 @@
       "save": "Save",
       "update": "Update",
       "saving": "Saving…"
-    }
+    },
+    "pageTitle": "Users",
+    "pageSubtitle": "Manage users and their access.",
+    "searchPlaceholder": "Search users...",
+    "addButton": "Add user"
   },
   "disputes": {
     "title": "Disputes",

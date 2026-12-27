@@ -13,7 +13,8 @@ const fieldClass =
   "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-wood focus:ring-2 focus:ring-wood/20 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100";
 
 export default function AdminLogin() {
-  const { t } = useTranslation("admin");
+  const { t, i18n } = useTranslation("admin");
+  const align = i18n.language === "fa" ? "text-right" : "text-left";
   const navigate = useNavigate();
   const login = useStaffAuthStore((s) => s.login);
   const [showPassword, setShowPassword] = useState(false);
@@ -99,7 +100,7 @@ export default function AdminLogin() {
                 placeholder={t("login.emailPlaceholder")}
                 aria-invalid={errors.email ? true : undefined}
                 {...register("email")}
-                className={`${fieldClass} text-start`}
+                className={`${fieldClass} ${align}`}
               />
               {errors.email && (
                 <p className="mt-1 text-xs text-red-600">
@@ -123,7 +124,7 @@ export default function AdminLogin() {
                   autoComplete="current-password"
                   aria-invalid={errors.password ? true : undefined}
                   {...register("password")}
-                  className={`${fieldClass} pe-11 text-start`}
+                  className={`${fieldClass} px-11 ${align}`}
                 />
                 <button
                   type="button"
