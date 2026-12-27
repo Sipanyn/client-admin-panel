@@ -40,7 +40,8 @@
     "tasks": "وظایف",
     "logout": "خروج",
     "unreadInbox_other": "{{count}} مورد خوانده‌نشده در صندوق پیام",
-    "unreadNotifications_other": "{{count}} اعلان خوانده‌نشده"
+    "unreadNotifications_other": "{{count}} اعلان خوانده‌نشده",
+    "disputes": "اختلافات"
   },
   "manufacturers": {
     "colManufacturer": "تولیدکننده",
@@ -335,5 +336,18 @@
       "update": "به‌روزرسانی",
       "saving": "در حال ذخیره…"
     }
+  },
+  "disputes": {
+    "title": "اختلافات",
+    "empty": "هنوز اختلافی ثبت نشده است.",
+    "loadFailed": "دریافت اختلافات ناموفق بود",
+    "resolution": "نتیجه بررسی را بنویسید...",
+    "resolve": "حل شد",
+    "reject": "رد",
+    "saved": "اختلاف بروزرسانی شد",
+    "failed": "عملیات انجام نشد",
+    "previous": "قبلی",
+    "next": "بعدی",
+    "status": { "open": "باز", "resolved": "حل شده", "rejected": "رد شده" }
   }
 }

@@ -7,6 +7,7 @@ import AdminDashboardUsers from "@/components/pages/admin-dashboard/admin-dashbo
 import AdminOrders from "@/components/pages/admin-dashboard/admin-orders/admin-orders";
 import AdminLogin from "@/components/pages/admin-login/admin-login";
 import { StaffLoginRoute, StaffRoute } from "./StaffRoute";
+import AdminDisputes from "@/components/pages/admin-dashboard/admin-disputes/admin-disputes";
 
 export const router = createBrowserRouter([
   {
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
       { path: "users", element: <AdminDashboardUsers /> },
       { path: "manufacturers", element: <AdminDashboardManufacturers /> },
       { path: "settings", element: <AdminDashboardSettings /> },
+      { path: "disputes", element: <AdminDisputes /> },
     ],
   },
   {

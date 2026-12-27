@@ -42,7 +42,8 @@
     "unreadInbox_one": "{{count}} unread inbox item",
     "unreadInbox_other": "{{count}} unread inbox items",
     "unreadNotifications_one": "{{count}} unread notification",
-    "unreadNotifications_other": "{{count}} unread notifications"
+    "unreadNotifications_other": "{{count}} unread notifications",
+    "disputes": "Disputes"
   },
   "manufacturers": {
     "colManufacturer": "Manufacturer",
@@ -337,5 +338,18 @@
       "update": "Update",
       "saving": "Saving…"
     }
+  },
+  "disputes": {
+    "title": "Disputes",
+    "empty": "No disputes yet.",
+    "loadFailed": "Could not load disputes",
+    "resolution": "Write your decision...",
+    "resolve": "Resolve",
+    "reject": "Reject",
+    "saved": "Dispute updated",
+    "failed": "The action failed",
+    "previous": "Previous",
+    "next": "Next",
+    "status": { "open": "Open", "resolved": "Resolved", "rejected": "Rejected" }
   }
 }

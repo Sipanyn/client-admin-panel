@@ -28,6 +28,13 @@ export const adminDashboardSideBarItems = [
     isLogout: false,
   },
   {
+    id: 16,
+    labelKey: "disputes",
+    icon: "bi bi-exclamation-octagon",
+    path: "/admin/disputes",
+    isLogout: false,
+  },
+  {
     id: 13,
     labelKey: "settings",
     icon: "bi bi-gear",

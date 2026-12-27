@@ -37,6 +37,13 @@ export const adminDashboardSearchItems: SearchItem[] = [
     category: "Components",
   },
   {
+    label: "Disputes",
+    icon: "bi bi-exclamation-octagon",
+    path: "/admin/disputes",
+    desc: "Review and resolve order disputes",
+    category: "Pages",
+  },
+  {
     label: "Settings",
     icon: "bi bi-gear",
     path: "/admin/settings",
