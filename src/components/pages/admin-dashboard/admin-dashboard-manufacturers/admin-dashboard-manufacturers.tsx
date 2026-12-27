@@ -3,7 +3,11 @@ import CredentialsDialog from "@/base/credentials-dialog/credentials-dialog";
 import AdminManufacturersHeader from "@/components/admin-dashboard/admin-manufacturers-header/admin-manufacturers-header";
 import AdminManufacturersTable from "@/components/admin-dashboard/admin-manufacturers-table/admin-manufacturers-table";
 import { ApiError } from "@/lib/staff/client";
-import { useAllManufacturersStore } from "@/stores/useAllManufacturersStore";
+import {
+  useAllManufacturersStore,
+  type Manufacturer,
+  type ManufacturerInput,
+} from "@/stores/useAllManufacturersStore";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
@@ -14,6 +18,7 @@ const AdminDashboardManufacturers = (): React.ReactElement => {
   const { t } = useTranslation("admin");
   const [search, setSearch] = useState("");
   const [openModal, setOpenModal] = useState(false);
+  const [editing, setEditing] = useState<Manufacturer | null>(null);
   const [created, setCreated] = useState<{
     email: string;
     password: string;
@@ -24,6 +29,7 @@ const AdminDashboardManufacturers = (): React.ReactElement => {
     fetchManufacturers,
     removeManufacturer,
     createManufacturer,
+    updateManufacturer,
     loading,
     error,
     clearError,
@@ -37,22 +43,33 @@ const AdminDashboardManufacturers = (): React.ReactElement => {
   const errorText = (message: string) =>
     CODES.includes(message) ? t(`manufacturers.${message}`) : message;
 
-  const handleAddManufacturer = async (data: {
-    name: string;
-    ceoName: string;
-    email: string;
-    phone: string;
-    address: string;
-  }) => {
+  const closeModal = () => {
+    setOpenModal(false);
+    setEditing(null);
+  };
+
+  const handleSave = async (data: ManufacturerInput) => {
     try {
-      const credentials = await createManufacturer(data);
-      setCreated(credentials); // shown once, so the admin can pass it on
+      if (editing) {
+        await updateManufacturer(editing.id, {
+          name: data.name,
+          phone: data.phone,
+        });
+        toast.success(t("manufacturers.updated"));
+      } else {
+        setCreated(await createManufacturer(data)); // password is shown once
+      }
     } catch (err) {
       toast.error(
         err instanceof ApiError && err.status < 500
           ? err.message
-          : t("manufacturers.create_failed"),
+          : t(
+              editing
+                ? "manufacturers.updateFailed"
+                : "manufacturers.create_failed",
+            ),
       );
+      throw err; // keeps the form open
     }
   };
 
@@ -63,7 +80,7 @@ const AdminDashboardManufacturers = (): React.ReactElement => {
   };
 
   const filteredManufacturers = manufacturers.filter((item) =>
-    [item.name, item.ceoName, item.email, item.phone, item.address]
+    [item.name, item.email, item.phone]
       .join(" ")
       .toLowerCase()
       .includes(search.toLowerCase()),
@@ -114,13 +131,18 @@ const AdminDashboardManufacturers = (): React.ReactElement => {
         <AdminManufacturersTable
           manufacturers={filteredManufacturers}
           onDelete={handleDelete}
+          onEdit={(manufacturer) => {
+            setEditing(manufacturer);
+            setOpenModal(true);
+          }}
         />
       )}
 
       <AddManufacturerModal
         isOpen={openModal}
-        onClose={() => setOpenModal(false)}
-        onSubmit={handleAddManufacturer}
+        manufacturer={editing}
+        onClose={closeModal}
+        onSubmit={handleSave}
       />
 
       <CredentialsDialog

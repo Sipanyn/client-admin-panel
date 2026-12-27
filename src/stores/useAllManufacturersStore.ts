@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import {
+  updateVendor,
   createVendor,
   deleteVendor,
   listVendors,
@@ -11,29 +12,23 @@ import { generatePassword } from "@/lib/staff/password";
 export interface Manufacturer {
   id: string;
   name: string;
-  ceoName: string;
   email: string;
   phone: string;
-  address: string;
   status: string;
   ordersCount: number;
 }
 
 export type ManufacturerInput = {
   name: string;
-  ceoName: string;
   email: string;
   phone: string;
-  address: string;
 };
 
 const toManufacturer = (v: ServerVendor): Manufacturer => ({
   id: String(v.id),
   name: v.name,
-  ceoName: v.ceo_name ?? "",
   email: v.email,
   phone: v.phone ?? "",
-  address: v.address ?? "",
   status: v.status,
   ordersCount: v.orders_count ?? 0,
 });
@@ -55,6 +50,10 @@ interface ManufacturerStore {
   createManufacturer: (
     data: ManufacturerInput,
   ) => Promise<{ email: string; password: string }>;
+  updateManufacturer: (
+    id: string,
+    data: { name: string; phone: string },
+  ) => Promise<void>;
   removeManufacturer: (id: string) => Promise<void>;
   clearError: () => void;
 }
@@ -85,21 +84,26 @@ export const useAllManufacturersStore = create<ManufacturerStore>((set) => ({
         email: data.email,
         phone: data.phone,
         password,
-        ceo_name: data.ceoName,
-        address: data.address,
       });
 
-      const row = toManufacturer({
-        ...created,
-        ceo_name: created.ceo_name ?? data.ceoName,
-        address: created.address ?? data.address,
-      });
+      const row = toManufacturer(created);
       set((state) => ({ manufacturers: [row, ...state.manufacturers] }));
       return { email: data.email, password };
     } catch (err) {
       set({ error: messageOf(err, "create_failed") });
       throw err;
     }
+  },
+
+  updateManufacturer: async (id, data) => {
+    const updated = await updateVendor(id, data);
+    set((state) => ({
+      manufacturers: state.manufacturers.map((m) =>
+        m.id === id
+          ? { ...m, name: updated.name, phone: updated.phone ?? "" }
+          : m,
+      ),
+    }));
   },
 
   removeManufacturer: async (id) => {

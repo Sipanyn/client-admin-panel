@@ -63,7 +63,17 @@
     "dismiss": "Dismiss",
     "load_failed": "Could not load the manufacturers.",
     "create_failed": "Could not add the manufacturer.",
-    "delete_failed": "Could not delete the manufacturer. If it has active orders, it can't be deleted."
+    "delete_failed": "Could not delete the manufacturer. If it has active orders, it can't be deleted.",
+    "edit": "Edit",
+    "addTitle": "Add manufacturer",
+    "editTitle": "Edit manufacturer",
+    "name": "Name",
+    "emailLabel": "Email",
+    "phone": "Phone",
+    "save": "Save",
+    "saving": "Saving...",
+    "updated": "Manufacturer updated",
+    "updateFailed": "Could not update"
   },
   "credentials": {
     "title": "Account created",

@@ -9,8 +9,6 @@ export type ServerVendor = {
   status: string;
   wallet_balance: string | number;
   orders_count?: number;
-  ceo_name?: string | null;
-  address?: string | null;
 };
 
 export type VendorInput = {
@@ -18,8 +16,6 @@ export type VendorInput = {
   email: string;
   phone: string;
   password: string;
-  ceo_name: string;
-  address: string;
 };
 
 export const listVendors = (signal?: AbortSignal) =>
