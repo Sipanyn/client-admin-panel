@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import useAllOrdersStore, { type Order } from "@/stores/useAllOrdersStore";
 import { useAllManufacturersStore } from "@/stores/useAllManufacturersStore";
+import OrderInspection from "./order-inspection";
 
 type Props = { open: boolean; order: Order | null; onClose: () => void };
 
@@ -59,6 +60,10 @@ export default function AdminOrderDetailsModal({
     <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-60 bg-black/40 backdrop-blur-sm" />
+        {order.status === "quality_check" && (
+          <OrderInspection key={order.id} orderId={order.id} />
+        )}
+
         <Dialog.Content
           aria-describedby={undefined}
           className="fixed left-1/2 top-1/2 z-70 max-h-[85vh] w-[calc(100vw-2rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 space-y-4 overflow-y-auto rounded-2xl bg-white p-6 shadow-xl"

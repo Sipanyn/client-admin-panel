@@ -284,7 +284,15 @@
     "design": "Design",
     "description": "Description",
     "dimensions": "Dimensions",
-    "material": "Material"
+    "material": "Material",
+    "inspection": "Quality inspection",
+    "pass": "Passed",
+    "fail": "Failed",
+    "surePass": "Pass this order? Held payment will be released.",
+    "sureFail": "Fail this order? Held payment will be marked for refund.",
+    "yes": "Yes",
+    "no": "No",
+    "inspectionSaved": "Inspection saved"
   },
   "users": {
     "title": "Users",

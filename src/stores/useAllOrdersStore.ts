@@ -1,4 +1,9 @@
-import { listOrders, confirmOrder, assignFactory } from "@/lib/staff/ordersApi";
+import {
+  listOrders,
+  confirmOrder,
+  assignFactory,
+  inspectOrder,
+} from "@/lib/staff/ordersApi";
 import { create } from "zustand";
 
 export type OrderStatus =
@@ -86,12 +91,17 @@ interface OrdersStore {
   fetch: () => Promise<void>;
   confirm: (id: string) => Promise<void>;
   assign: (id: string, vendorId: string) => Promise<void>;
+  inspect: (
+    id: string,
+    status: "passed" | "failed",
+    notes: string,
+  ) => Promise<void>;
 }
 
 const replace = (orders: Order[], next: Order) =>
   orders.map((o) => (o.id === next.id ? next : o));
 
-const useAllOrdersStore = create<OrdersStore>((set) => ({
+const useAllOrdersStore = create<OrdersStore>((set, get) => ({
   orders: [],
   error: null,
   fetch: async () => {
@@ -109,6 +119,10 @@ const useAllOrdersStore = create<OrdersStore>((set) => ({
   assign: async (id, vendorId) => {
     const order = await assignFactory(id, vendorId);
     set((s) => ({ orders: replace(s.orders, order) }));
+  },
+  inspect: async (id, status, notes) => {
+    await inspectOrder(id, status, notes);
+    await get().fetch(); // the response has no order, so reload
   },
 }));
 

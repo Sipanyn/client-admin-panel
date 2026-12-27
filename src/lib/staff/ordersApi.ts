@@ -63,3 +63,13 @@ export const assignFactory = async (id: string, vendorId: string) =>
       vendor_id: Number(vendorId),
     }),
   );
+
+export const inspectOrder = (
+  id: string,
+  status: "passed" | "failed",
+  notes: string,
+) =>
+  staffApi.post(`/admin/orders/${id}/quality-inspection`, {
+    status,
+    notes: notes || undefined,
+  });
