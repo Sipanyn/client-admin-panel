@@ -42,6 +42,13 @@ export const adminDashboardSideBarItems = [
     isLogout: false,
   },
   {
+    id: 18,
+    labelKey: "shipping",
+    icon: "bi bi-truck",
+    path: "/admin/shipping",
+    isLogout: false,
+  },
+  {
     id: 13,
     labelKey: "settings",
     icon: "bi bi-gear",

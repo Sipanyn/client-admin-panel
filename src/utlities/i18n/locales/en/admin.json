@@ -372,5 +372,23 @@
     "saved": "Material saved",
     "failed": "Could not save",
     "loadFailed": "Could not load materials"
+  },
+  "shipping": {
+    "title": "هزینه‌های ارسال",
+    "country": "کد کشور",
+    "method": "روش",
+    "methods": { "air": "هوایی", "sea": "دریایی", "land": "زمینی" },
+    "base_cost": "هزینه پایه",
+    "per_kg": "هزینه هر کیلوگرم",
+    "currency": "واحد پول",
+    "estimated_days": "مدت تقریبی (روز)",
+    "active": "فعال",
+    "save": "ذخیره",
+    "edit": "ویرایش",
+    "days": "روز",
+    "empty": "برای این کشور نرخی ثبت نشده است.",
+    "saved": "نرخ ذخیره شد",
+    "failed": "ذخیره انجام نشد",
+    "loadFailed": "دریافت نرخ‌ها ناموفق بود"
   }
 }

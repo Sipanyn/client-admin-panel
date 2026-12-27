@@ -51,6 +51,13 @@ export const adminDashboardSearchItems: SearchItem[] = [
     category: "Pages",
   },
   {
+    label: "Shipping rates",
+    icon: "bi bi-truck",
+    path: "/admin/shipping",
+    desc: "Manage shipping rates",
+    category: "Pages",
+  },
+  {
     label: "Settings",
     icon: "bi bi-gear",
     path: "/admin/settings",
