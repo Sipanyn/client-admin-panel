@@ -41,7 +41,8 @@
     "logout": "خروج",
     "unreadInbox_other": "{{count}} مورد خوانده‌نشده در صندوق پیام",
     "unreadNotifications_other": "{{count}} اعلان خوانده‌نشده",
-    "disputes": "اختلافات"
+    "disputes": "اختلافات",
+    "materials": "متریال‌ها"
   },
   "manufacturers": {
     "colManufacturer": "تولیدکننده",
@@ -349,5 +350,25 @@
     "previous": "قبلی",
     "next": "بعدی",
     "status": { "open": "باز", "resolved": "حل شده", "rejected": "رد شده" }
+  },
+  "materials": {
+    "title": "متریال‌ها",
+    "add": "افزودن متریال",
+    "edit": "ویرایش",
+    "empty": "هنوز متریالی ثبت نشده است.",
+    "name": "نام",
+    "slug": "شناسه (انگلیسی و یکتا)",
+    "base_price": "قیمت پایه",
+    "currency": "واحد پول",
+    "color_hex": "کد رنگ",
+    "image_url": "آدرس تصویر",
+    "description": "توضیحات",
+    "active": "فعال",
+    "inactiveWarning": "بعد از ذخیره، این متریال دیگر اینجا نمایش داده نمی‌شود.",
+    "save": "ذخیره",
+    "cancel": "انصراف",
+    "saved": "متریال ذخیره شد",
+    "failed": "ذخیره انجام نشد",
+    "loadFailed": "دریافت متریال‌ها ناموفق بود"
   }
 }

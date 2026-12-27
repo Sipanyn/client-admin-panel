@@ -8,6 +8,7 @@ import AdminOrders from "@/components/pages/admin-dashboard/admin-orders/admin-o
 import AdminLogin from "@/components/pages/admin-login/admin-login";
 import { StaffLoginRoute, StaffRoute } from "./StaffRoute";
 import AdminDisputes from "@/components/pages/admin-dashboard/admin-disputes/admin-disputes";
+import AdminMaterials from "@/components/pages/admin-dashboard/admin-materials/admin-materials";
 
 export const router = createBrowserRouter([
   {
@@ -37,6 +38,7 @@ export const router = createBrowserRouter([
       { path: "manufacturers", element: <AdminDashboardManufacturers /> },
       { path: "settings", element: <AdminDashboardSettings /> },
       { path: "disputes", element: <AdminDisputes /> },
+      { path: "materials", element: <AdminMaterials /> },
     ],
   },
   {

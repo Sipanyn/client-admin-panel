@@ -44,6 +44,13 @@ export const adminDashboardSearchItems: SearchItem[] = [
     category: "Pages",
   },
   {
+    label: "Materials",
+    icon: "bi bi-layers",
+    path: "/admin/materials",
+    desc: "Add and edit materials",
+    category: "Pages",
+  },
+  {
     label: "Settings",
     icon: "bi bi-gear",
     path: "/admin/settings",

@@ -35,6 +35,13 @@ export const adminDashboardSideBarItems = [
     isLogout: false,
   },
   {
+    id: 17,
+    labelKey: "materials",
+    icon: "bi bi-layers",
+    path: "/admin/materials",
+    isLogout: false,
+  },
+  {
     id: 13,
     labelKey: "settings",
     icon: "bi bi-gear",

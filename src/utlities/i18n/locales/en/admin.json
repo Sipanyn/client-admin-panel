@@ -43,7 +43,8 @@
     "unreadInbox_other": "{{count}} unread inbox items",
     "unreadNotifications_one": "{{count}} unread notification",
     "unreadNotifications_other": "{{count}} unread notifications",
-    "disputes": "Disputes"
+    "disputes": "Disputes",
+    "materials": "Materials"
   },
   "manufacturers": {
     "colManufacturer": "Manufacturer",
@@ -351,5 +352,25 @@
     "previous": "Previous",
     "next": "Next",
     "status": { "open": "Open", "resolved": "Resolved", "rejected": "Rejected" }
+  },
+  "materials": {
+    "title": "Materials",
+    "add": "Add material",
+    "edit": "Edit",
+    "empty": "No materials yet.",
+    "name": "Name",
+    "slug": "Slug (English, unique)",
+    "base_price": "Base price",
+    "currency": "Currency",
+    "color_hex": "Color code",
+    "image_url": "Image URL",
+    "description": "Description",
+    "active": "Active",
+    "inactiveWarning": "After saving, this material will no longer appear here.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Material saved",
+    "failed": "Could not save",
+    "loadFailed": "Could not load materials"
   }
 }
