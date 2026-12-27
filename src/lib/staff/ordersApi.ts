@@ -42,8 +42,24 @@ const toOrder = (o: any): Order => {
       .filter(Boolean)
       .join(" | "),
     createdAt: o.date,
+    factoryId: o.factory ? String(o.factory.id) : undefined,
+    factoryName: o.factory?.name,
+    designImage: o.design_image ?? undefined,
+    description: o.description ?? undefined,
+    dimensions: o.dimensions ?? undefined,
+    material: o.material ?? undefined,
   };
 };
 
 export const listOrders = async () =>
   (await staffApi.get<any[]>("/admin/orders")).map(toOrder);
+
+export const confirmOrder = async (id: string) =>
+  toOrder(await staffApi.post<any>(`/admin/orders/${id}/confirm`));
+
+export const assignFactory = async (id: string, vendorId: string) =>
+  toOrder(
+    await staffApi.post<any>(`/admin/orders/${id}/assign-factory`, {
+      vendor_id: Number(vendorId),
+    }),
+  );

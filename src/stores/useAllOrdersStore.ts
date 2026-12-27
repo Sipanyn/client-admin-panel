@@ -1,4 +1,4 @@
-import { listOrders } from "@/lib/staff/ordersApi";
+import { listOrders, confirmOrder, assignFactory } from "@/lib/staff/ordersApi";
 import { create } from "zustand";
 
 export type OrderStatus =
@@ -71,13 +71,25 @@ export interface Order {
 
   createdAt: string;
   updatedAt?: string;
+
+  factoryId?: string;
+  factoryName?: string;
+  designImage?: string;
+  description?: string;
+  dimensions?: string;
+  material?: string;
 }
 
 interface OrdersStore {
   orders: Order[];
   error: string | null;
   fetch: () => Promise<void>;
+  confirm: (id: string) => Promise<void>;
+  assign: (id: string, vendorId: string) => Promise<void>;
 }
+
+const replace = (orders: Order[], next: Order) =>
+  orders.map((o) => (o.id === next.id ? next : o));
 
 const useAllOrdersStore = create<OrdersStore>((set) => ({
   orders: [],
@@ -89,6 +101,14 @@ const useAllOrdersStore = create<OrdersStore>((set) => ({
     } catch (e) {
       set({ error: e instanceof Error ? e.message : "Could not load orders" });
     }
+  },
+  confirm: async (id) => {
+    const order = await confirmOrder(id);
+    set((s) => ({ orders: replace(s.orders, order) }));
+  },
+  assign: async (id, vendorId) => {
+    const order = await assignFactory(id, vendorId);
+    set((s) => ({ orders: replace(s.orders, order) }));
   },
 }));
 

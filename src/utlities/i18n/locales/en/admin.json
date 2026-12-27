@@ -273,7 +273,18 @@
       "payment": "Payment",
       "status": "Status",
       "actions": "Actions"
-    }
+    },
+    "confirm": "Confirm order",
+    "confirmed": "Order confirmed",
+    "factory": "Factory",
+    "selectFactory": "Select a factory",
+    "assign": "Assign",
+    "assigned": "Factory assigned",
+    "actionFailed": "The action failed",
+    "design": "Design",
+    "description": "Description",
+    "dimensions": "Dimensions",
+    "material": "Material"
   },
   "users": {
     "title": "Users",

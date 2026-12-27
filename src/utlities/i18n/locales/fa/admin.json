@@ -271,7 +271,18 @@
       "payment": "پرداخت",
       "status": "وضعیت",
       "actions": "عملیات"
-    }
+    },
+    "confirm": "تأیید سفارش",
+    "confirmed": "سفارش تأیید شد",
+    "factory": "تولیدکننده",
+    "selectFactory": "انتخاب تولیدکننده",
+    "assign": "تخصیص",
+    "assigned": "تولیدکننده تخصیص داده شد",
+    "actionFailed": "عملیات انجام نشد",
+    "design": "طرح",
+    "description": "توضیحات",
+    "dimensions": "ابعاد",
+    "material": "متریال"
   },
   "users": {
     "title": "کاربران",

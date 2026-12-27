@@ -1,12 +1,17 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
-import type { Order } from "@/stores/useAllOrdersStore";
+import useAllOrdersStore, { type Order } from "@/stores/useAllOrdersStore";
+import { useAllManufacturersStore } from "@/stores/useAllManufacturersStore";
 
 type Props = { open: boolean; order: Order | null; onClose: () => void };
 
 const card =
-  "rounded-2xl border border-gray-200 p-5 text-sm text-gray-700 space-y-2";
+  "space-y-2 rounded-2xl border border-gray-200 p-5 text-sm text-gray-700";
 const heading = "text-lg font-semibold text-gray-900";
+const button =
+  "cursor-pointer rounded-xl bg-wood px-4 py-2 text-sm text-white disabled:opacity-60";
 
 export default function AdminOrderDetailsModal({
   open,
@@ -14,7 +19,41 @@ export default function AdminOrderDetailsModal({
   onClose,
 }: Props) {
   const { t } = useTranslation("admin");
+  const confirm = useAllOrdersStore((s) => s.confirm);
+  const assign = useAllOrdersStore((s) => s.assign);
+  const { manufacturers, fetchManufacturers } = useAllManufacturersStore();
+  const [choice, setChoice] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (open) void fetchManufacturers();
+    else setChoice("");
+  }, [open, fetchManufacturers]);
+
   if (!order) return null;
+
+  const factoryId = choice || order.factoryId || "";
+  const closed = order.status === "cancelled" || order.status === "delivered";
+
+  const run = async (action: () => Promise<void>, success: string) => {
+    setBusy(true);
+    try {
+      await action();
+      toast.success(t(success));
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : t("orders.actionFailed"),
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const details = [
+    ["orders.description", order.description],
+    ["orders.dimensions", order.dimensions],
+    ["orders.material", order.material],
+  ] as const;
 
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
@@ -48,6 +87,50 @@ export default function AdminOrderDetailsModal({
               {t("orders.columns.date")}:{" "}
               {new Date(order.createdAt).toLocaleString()}
             </p>
+            <p>
+              {t("orders.columns.total")}: ${order.total.toFixed(2)}
+            </p>
+            {order.status === "pending" && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => run(() => confirm(order.id), "orders.confirmed")}
+                className={button}
+              >
+                {t("orders.confirm")}
+              </button>
+            )}
+          </div>
+
+          <div className={card}>
+            <h3 className={heading}>{t("orders.factory")}</h3>
+            <p>{order.factoryName || "-"}</p>
+            {!closed && (
+              <div className="flex gap-2">
+                <select
+                  value={factoryId}
+                  onChange={(e) => setChoice(e.target.value)}
+                  className="flex-1 rounded-xl border border-gray-300 px-3 py-2"
+                >
+                  <option value="">{t("orders.selectFactory")}</option>
+                  {manufacturers.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  disabled={busy || !factoryId || factoryId === order.factoryId}
+                  onClick={() =>
+                    run(() => assign(order.id, factoryId), "orders.assigned")
+                  }
+                  className={button}
+                >
+                  {t("orders.assign")}
+                </button>
+              </div>
+            )}
           </div>
 
           <div className={card}>
@@ -58,32 +141,31 @@ export default function AdminOrderDetailsModal({
           </div>
 
           <div className={card}>
-            <h3 className={heading}>{t("orders.columns.items")}</h3>
+            <h3 className={heading}>{t("orders.design")}</h3>
+            {order.designImage && (
+              <img
+                src={order.designImage}
+                alt=""
+                className="max-h-72 w-auto max-w-full rounded-xl"
+              />
+            )}
+            {details.map(
+              ([label, value]) =>
+                value && (
+                  <p key={label} className="whitespace-pre-line">
+                    <span className="font-medium text-gray-900">
+                      {t(label)}:{" "}
+                    </span>
+                    {value}
+                  </p>
+                ),
+            )}
             {order.items.map((item) => (
-              <div key={item.id} className="flex items-center gap-3">
-                {item.productImage && (
-                  <img
-                    src={item.productImage}
-                    alt=""
-                    className="size-16 rounded-xl object-cover"
-                  />
-                )}
-                <p>
-                  {item.productName} × {item.quantity}
-                </p>
-              </div>
+              <p key={item.id}>
+                {item.productName} × {item.quantity}
+              </p>
             ))}
-            <p className="border-t border-gray-100 pt-2 font-semibold text-gray-900">
-              {t("orders.columns.total")}: ${order.total.toFixed(2)}
-            </p>
           </div>
-
-          {order.notes && (
-            <div className={card}>
-              <h3 className={heading}>{t("orders.notes")}</h3>
-              <p>{order.notes}</p>
-            </div>
-          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
