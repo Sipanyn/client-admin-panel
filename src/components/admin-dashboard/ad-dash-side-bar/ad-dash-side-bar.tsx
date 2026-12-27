@@ -1,6 +1,3 @@
-import { useInboxStore } from "@/stores/useInboxStore";
-import { useAdminNotificationsStore } from "@/stores/useAdminNotificationsStore";
-
 import styles from "./ad-dash-side-bar.module.css";
 
 import { adminDashboardSideBarItems } from "@/constants/adminDashboardSideBarItems";
@@ -29,14 +26,6 @@ const AdDashSideBar: React.FC<SideMenuProps> = ({
   const navigate = useNavigate();
   const location = useLocation(); // ✅ Get current route
   const logout = useStaffAuthStore((s) => s.logout);
-
-  const unreadCount = useInboxStore(
-    (state) => state.items.filter((item) => !item.isRead).length,
-  );
-
-  const unreadNotificationsCount = useAdminNotificationsStore(
-    (s) => s.items.filter((item) => !item.isRead).length,
-  );
 
   // ✅ Find active item based on current path
   const activeItem = adminDashboardSideBarItems.find(
@@ -79,17 +68,6 @@ const AdDashSideBar: React.FC<SideMenuProps> = ({
         )}
       >
         {adminDashboardSideBarItems.map((item) => {
-          const isInboxItem = item.path === "/admin/inbox";
-          const isNotificationsItem = item.path === "/admin/notifications";
-
-          const badgeCount = isInboxItem
-            ? unreadCount
-            : isNotificationsItem
-              ? unreadNotificationsCount
-              : 0;
-
-          const hasBadge = badgeCount > 0;
-
           // ✅ Determine if current item is active based on route match
           const isActive = activeItem?.id === item.id;
 
@@ -120,42 +98,11 @@ const AdDashSideBar: React.FC<SideMenuProps> = ({
                 className={clx(item.icon, "text-xl shrink-0 cursor-pointer")}
               />
 
-              {isSidebarOpen ? (
-                <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
-                  <span className="whitespace-nowrap transition-all duration-300 sm:group-hover:translate-x-1.5">
-                    {t(`sidebar.${item.labelKey}`)}
-                  </span>
-
-                  {hasBadge ? (
-                    <span
-                      aria-label={t(
-                        isInboxItem
-                          ? "sidebar.unreadInbox"
-                          : "sidebar.unreadNotifications",
-                        { count: badgeCount },
-                      )}
-                      className="inline-flex min-w-5 items-center justify-center rounded-full bg-wood-dark px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow-sm"
-                    >
-                      {badgeCount > 9 ? "9+" : badgeCount}
-                    </span>
-                  ) : null}
-                </div>
-              ) : hasBadge ? (
-                <span
-                  aria-label={t(
-                    isInboxItem
-                      ? "sidebar.unreadInbox"
-                      : "sidebar.unreadNotifications",
-                    { count: badgeCount },
-                  )}
-                  className={clx(
-                    "absolute top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-wood-dark px-1 text-[9px] font-bold leading-none text-white shadow-sm",
-                    isFa ? "left-2" : "right-2",
-                  )}
-                >
-                  {badgeCount > 9 ? "9+" : badgeCount}
+              {isSidebarOpen && (
+                <span className="whitespace-nowrap transition-all duration-300 sm:group-hover:translate-x-1.5">
+                  {t(`sidebar.${item.labelKey}`)}
                 </span>
-              ) : null}
+              )}
             </li>
           );
         })}

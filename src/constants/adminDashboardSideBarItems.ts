@@ -7,13 +7,6 @@ export const adminDashboardSideBarItems = [
     isLogout: false,
   },
   {
-    id: 2,
-    labelKey: "analytics",
-    icon: "bi bi-bar-chart-line",
-    path: "/admin/analytics",
-    isLogout: false,
-  },
-  {
     id: 3,
     labelKey: "orders",
     icon: "bi bi-bag",
@@ -28,59 +21,10 @@ export const adminDashboardSideBarItems = [
     isLogout: false,
   },
   {
-    id: 5,
-    labelKey: "products",
-    icon: "bi bi-box-seam",
-    path: "/admin/products",
-    isLogout: false,
-  },
-  {
-    id: 6,
-    labelKey: "inbox",
-    icon: "bi bi-envelope",
-    path: "/admin/inbox",
-    isLogout: false,
-  },
-  {
-    id: 7,
-    labelKey: "notifications",
-    icon: "bi bi-bell",
-    path: "/admin/notifications",
-    isLogout: false,
-  },
-  {
-    id: 8,
-    labelKey: "calendar",
-    icon: "bi bi-calendar3",
-    path: "/admin/calendar",
-    isLogout: false,
-  },
-  {
     id: 9,
     labelKey: "manufacturers",
     icon: "bi bi-building",
     path: "/admin/manufacturers",
-    isLogout: false,
-  },
-  {
-    id: 10,
-    labelKey: "storage",
-    icon: "bi bi-database",
-    path: "/admin/storage",
-    isLogout: false,
-  },
-  {
-    id: 11,
-    labelKey: "shipping",
-    icon: "bi bi-truck",
-    path: "/admin/shipping",
-    isLogout: false,
-  },
-  {
-    id: 12,
-    labelKey: "discountCodes",
-    icon: "bi bi-ticket-perforated",
-    path: "/admin/discounts",
     isLogout: false,
   },
   {
@@ -90,13 +34,6 @@ export const adminDashboardSideBarItems = [
     path: "/admin/settings",
     isLogout: false,
   },
-  {
-    id: 15,
-    labelKey: "tasks",
-    icon: "bi bi-list-task",
-    path: "/admin/tasks",
-    isLogout: false,
-  }, // ← Added
   {
     id: 14,
     labelKey: "logout",

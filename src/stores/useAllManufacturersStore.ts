@@ -5,7 +5,7 @@ import {
   listVendors,
   type ServerVendor,
 } from "@/lib/staff/vendorApi";
-import { ApiError } from "@/lib/api";
+import { ApiError } from "@/lib/staff/client";
 import { generatePassword } from "@/lib/staff/password";
 
 export interface Manufacturer {

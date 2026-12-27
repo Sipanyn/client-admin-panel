@@ -4,14 +4,9 @@ import styles from "./admin-dashboard-header.module.css";
 import { useGroupedSearchItems } from "@/hooks/useGroupedSearchItems ";
 import { clx } from "@/utlities/clx";
 import React, { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-
-import { ADMIN_INBOX_ITEMS } from "@/constants/admin-inbox";
-import { AdminNotificationsDropdown } from "@/base/admin-notifications-dropdown/admin-notifications-dropdown";
-import { AdminInboxDropdown } from "@/base/admin-inbox-drop-down/admin-inbox-drop-down";
 import { useStaffAuthStore } from "@/stores/staffAuthStore";
-import { useAdminNotificationsStore } from "@/stores/useAdminNotificationsStore";
 import LanguageSwitch from "@/base/language-switch/language-switch";
 
 // The storefront lives on the main domain; "/" here is the admin itself.
@@ -35,8 +30,6 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
   const { t } = useTranslation("admin");
   const [searchQuery, setSearchQuery] = useState("");
   const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
-  const [isInboxOpen, setIsInboxOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const user = useStaffAuthStore((state) => state.user);
@@ -46,21 +39,9 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
     ? t(`roles.${user.role}`, { defaultValue: user.role })
     : "";
 
-  // Only re-renders when the count changes
-  const unreadCount = useAdminNotificationsStore(
-    (state) => state.items.filter((item) => !item.isRead).length,
-  );
-
   const searchInputRef = useRef<HTMLInputElement>(null);
   const profileDropdownRef = useRef<HTMLDivElement>(null);
-  const notifDropdownRef = useRef<HTMLDivElement>(null);
-  const inboxDropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
-
-  // Note: ADMIN_INBOX_ITEMS should move to a store eventually
-  const unreadInboxCount = ADMIN_INBOX_ITEMS.filter(
-    (item) => !item.isRead,
-  ).length;
 
   // Keyboard shortcut for search focus (⌘K or Ctrl+K)
   useEffect(() => {
@@ -85,18 +66,6 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
         !profileDropdownRef.current.contains(target)
       ) {
         setIsProfileOpen(false);
-      }
-      if (
-        notifDropdownRef.current &&
-        !notifDropdownRef.current.contains(target)
-      ) {
-        setIsNotificationsOpen(false);
-      }
-      if (
-        inboxDropdownRef.current &&
-        !inboxDropdownRef.current.contains(target)
-      ) {
-        setIsInboxOpen(false);
       }
     };
 
@@ -179,7 +148,7 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
                         key={`${category}-${index}`}
                         type="button"
                         onClick={() => {
-                          if (item.href) navigate(item.href);
+                          navigate(item.path);
                           setIsSearchOpen(false);
                         }}
                         className="w-full flex items-center gap-3 px-4 py-3 text-start hover:bg-wood-dark transition-colors cursor-pointer group"
@@ -225,66 +194,6 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
           >
             <i className="bi bi-globe2 text-[1.05rem]" />
           </a>
-
-          {/* Support Inbox */}
-          <div className="relative" ref={inboxDropdownRef}>
-            <button
-              type="button"
-              aria-label={t("header.inbox")}
-              onClick={() => {
-                setIsInboxOpen((prev) => !prev);
-                setIsNotificationsOpen(false);
-                setIsProfileOpen(false);
-              }}
-              className={clx(
-                "relative inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors cursor-pointer",
-                isInboxOpen
-                  ? "bg-white text-wood-dark shadow-sm"
-                  : "text-gray-500 hover:bg-white hover:text-wood-dark",
-              )}
-            >
-              <i className="bi bi-chat-left-text text-[1.05rem]" />
-              {unreadInboxCount > 0 && (
-                <span className="absolute inset-e-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full border-2 border-gray-50 bg-amber-500 px-1 text-[9px] font-bold text-white">
-                  {unreadInboxCount > 9 ? "9+" : unreadInboxCount}
-                </span>
-              )}
-            </button>
-            {isInboxOpen && (
-              <AdminInboxDropdown onClose={() => setIsInboxOpen(false)} />
-            )}
-          </div>
-
-          {/* System Notifications */}
-          <div className="relative" ref={notifDropdownRef}>
-            <button
-              type="button"
-              aria-label={t("header.notifications")}
-              onClick={() => {
-                setIsNotificationsOpen((prev) => !prev);
-                setIsInboxOpen(false);
-                setIsProfileOpen(false);
-              }}
-              className={clx(
-                "relative inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors cursor-pointer",
-                isNotificationsOpen
-                  ? "bg-white text-wood-dark shadow-sm"
-                  : "text-gray-500 hover:bg-white hover:text-wood-dark",
-              )}
-            >
-              <i className="bi bi-bell text-[1.05rem]" />
-              {unreadCount > 0 && (
-                <span className="absolute inset-e-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full border-2 border-gray-50 bg-red-500 px-1 text-[9px] font-bold text-white">
-                  {unreadCount > 9 ? "9+" : unreadCount}
-                </span>
-              )}
-            </button>
-            {isNotificationsOpen && (
-              <AdminNotificationsDropdown
-                onClose={() => setIsNotificationsOpen(false)}
-              />
-            )}
-          </div>
         </div>
 
         <div className="hidden h-7 w-px bg-gray-200 sm:block" />
@@ -297,8 +206,6 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
             aria-expanded={isProfileOpen}
             onClick={() => {
               setIsProfileOpen((prev) => !prev);
-              setIsNotificationsOpen(false);
-              setIsInboxOpen(false);
             }}
             className={clx(
               "group flex items-center gap-2 rounded-xl p-1.5 transition-colors cursor-pointer",
@@ -356,14 +263,6 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
                 </p>
                 <p className="text-xs text-wood-dark">{roleLabel}</p>
               </div>
-              <Link
-                to="/admin/profile"
-                role="menuitem"
-                onClick={() => setIsProfileOpen(false)}
-                className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-wood-dark"
-              >
-                <i className="bi bi-person text-base" /> {t("header.myProfile")}
-              </Link>
               <button
                 role="menuitem"
                 onClick={() => {
