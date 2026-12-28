@@ -32,7 +32,8 @@
     "materials": "افزودن و ویرایش متریال‌ها",
     "shipping": "مدیریت هزینه‌های ارسال",
     "settings": "تنظیمات هوش مصنوعی و رسانه",
-    "customers": "مشاهده و ثبت مشتریان"
+    "customers": "مشاهده و ثبت مشتریان",
+    "conversations": "پاسخ به مشتریان"
   },
   "sidebar": {
     "dashboard": "داشبورد",
@@ -54,7 +55,8 @@
     "unreadNotifications_other": "{{count}} اعلان خوانده‌نشده",
     "disputes": "اختلافات",
     "materials": "متریال‌ها",
-    "customers": "مشتریان"
+    "customers": "مشتریان",
+    "conversations": "گفتگوها"
   },
   "manufacturers": {
     "colManufacturer": "تولیدکننده",
@@ -436,5 +438,16 @@
     "empty": "مشتری‌ای پیدا نشد.",
     "failed": "ثبت انجام نشد",
     "loadFailed": "دریافت مشتریان ناموفق بود"
+  },
+  "conversations": {
+    "title": "گفتگوها",
+    "empty": "هنوز گفتگویی وجود ندارد.",
+    "select": "یک گفتگو را انتخاب کنید",
+    "placeholder": "پاسخ خود را بنویسید...",
+    "send": "ارسال",
+    "close": "بستن گفتگو",
+    "failed": "عملیات انجام نشد",
+    "loadFailed": "دریافت گفتگوها ناموفق بود",
+    "status": { "open": "باز", "closed": "بسته" }
   }
 }

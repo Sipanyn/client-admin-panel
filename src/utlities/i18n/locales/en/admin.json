@@ -33,7 +33,8 @@
     "materials": "Add and edit materials",
     "shipping": "Manage shipping rates",
     "settings": "AI and media settings",
-    "customers": "View and register customers"
+    "customers": "View and register customers",
+    "conversations": "Reply to customers"
   },
   "sidebar": {
     "dashboard": "Dashboard",
@@ -57,7 +58,8 @@
     "unreadNotifications_other": "{{count}} unread notifications",
     "disputes": "Disputes",
     "materials": "Materials",
-    "customers": "Customers"
+    "customers": "Customers",
+    "conversations": "Conversations"
   },
   "manufacturers": {
     "colManufacturer": "Manufacturer",
@@ -439,5 +441,16 @@
     "empty": "No customers found.",
     "failed": "Could not register",
     "loadFailed": "Could not load customers"
+  },
+  "conversations": {
+    "title": "Conversations",
+    "empty": "No conversations yet.",
+    "select": "Select a conversation",
+    "placeholder": "Write a reply...",
+    "send": "Send",
+    "close": "Close conversation",
+    "failed": "The action failed",
+    "loadFailed": "Could not load conversations",
+    "status": { "open": "Open", "closed": "Closed" }
   }
 }

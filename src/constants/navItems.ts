@@ -23,6 +23,13 @@ const supportSideBarItems = [
     isLogout: false,
   },
   {
+    id: 4,
+    labelKey: "conversations",
+    icon: "bi bi-chat-dots",
+    path: "/support/conversations",
+    isLogout: false,
+  },
+  {
     id: 14,
     labelKey: "logout",
     icon: "bi bi-box-arrow-in-left",

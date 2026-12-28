@@ -12,6 +12,7 @@ import AdminMaterials from "@/components/pages/admin-dashboard/admin-materials/a
 import AdminShipping from "@/components/pages/admin-dashboard/admin-shipping/admin-shipping";
 import SupportDashboard from "@/components/pages/support/support-dashboard";
 import SupportCustomers from "@/components/pages/support/support-customers";
+import SupportConversations from "@/components/pages/support/support-conversations";
 
 export const router = createBrowserRouter([
   {
@@ -56,6 +57,7 @@ export const router = createBrowserRouter([
       { index: true, element: <SupportDashboard /> },
       { path: "orders", element: <AdminOrders /> },
       { path: "customers", element: <SupportCustomers /> },
+      { path: "conversations", element: <SupportConversations /> },
     ],
   },
   {
