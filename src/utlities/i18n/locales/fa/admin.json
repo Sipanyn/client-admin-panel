@@ -31,7 +31,8 @@
     "disputes": "بررسی و حل اختلافات",
     "materials": "افزودن و ویرایش متریال‌ها",
     "shipping": "مدیریت هزینه‌های ارسال",
-    "settings": "تنظیمات هوش مصنوعی و رسانه"
+    "settings": "تنظیمات هوش مصنوعی و رسانه",
+    "customers": "مشاهده و ثبت مشتریان"
   },
   "sidebar": {
     "dashboard": "داشبورد",
@@ -52,7 +53,8 @@
     "unreadInbox_other": "{{count}} مورد خوانده‌نشده در صندوق پیام",
     "unreadNotifications_other": "{{count}} اعلان خوانده‌نشده",
     "disputes": "اختلافات",
-    "materials": "متریال‌ها"
+    "materials": "متریال‌ها",
+    "customers": "مشتریان"
   },
   "manufacturers": {
     "colManufacturer": "تولیدکننده",
@@ -422,5 +424,17 @@
     "delivered": "تحویل شده",
     "canceled": "لغو شده",
     "returned": "مرجوع شده"
+  },
+  "supportCustomers": {
+    "title": "مشتریان",
+    "name": "نام",
+    "email": "ایمیل",
+    "phone": "تلفن",
+    "register": "ثبت مشتری",
+    "search": "جستجوی مشتری...",
+    "orders": "سفارش‌ها: {{total}}",
+    "empty": "مشتری‌ای پیدا نشد.",
+    "failed": "ثبت انجام نشد",
+    "loadFailed": "دریافت مشتریان ناموفق بود"
   }
 }

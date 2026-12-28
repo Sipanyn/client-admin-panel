@@ -32,7 +32,8 @@
     "disputes": "Review and resolve disputes",
     "materials": "Add and edit materials",
     "shipping": "Manage shipping rates",
-    "settings": "AI and media settings"
+    "settings": "AI and media settings",
+    "customers": "View and register customers"
   },
   "sidebar": {
     "dashboard": "Dashboard",
@@ -55,7 +56,8 @@
     "unreadNotifications_one": "{{count}} unread notification",
     "unreadNotifications_other": "{{count}} unread notifications",
     "disputes": "Disputes",
-    "materials": "Materials"
+    "materials": "Materials",
+    "customers": "Customers"
   },
   "manufacturers": {
     "colManufacturer": "Manufacturer",
@@ -425,5 +427,17 @@
     "delivered": "Delivered",
     "canceled": "Canceled",
     "returned": "Returned"
+  },
+  "supportCustomers": {
+    "title": "Customers",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "register": "Register customer",
+    "search": "Search customers...",
+    "orders": "Orders: {{total}}",
+    "empty": "No customers found.",
+    "failed": "Could not register",
+    "loadFailed": "Could not load customers"
   }
 }
