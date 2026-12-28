@@ -44,7 +44,7 @@ export default function AdminLogin() {
     setServerError("");
     try {
       await login(values.email, values.password);
-      navigate("/admin/dashboard", { replace: true });
+      navigate("/", { replace: true });
     } catch (error) {
       if (error instanceof ApiError && error.status === 422 && error.errors) {
         if (error.errors.email)

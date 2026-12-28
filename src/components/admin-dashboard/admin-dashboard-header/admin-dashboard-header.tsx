@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useStaffAuthStore } from "@/stores/staffAuthStore";
 import LanguageSwitch from "@/base/language-switch/language-switch";
-import { adminDashboardSearchItems } from "@/constants/adminDashboardSearchItems";
+import { navItemsFor } from "@/constants/navItems";
 
 // The storefront lives on the main domain; "/" here is the admin itself.
 const STOREFRONT_URL =
@@ -85,25 +85,22 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
   };
 
   const query = searchQuery.trim().toLowerCase();
-  const results = adminDashboardSearchItems
-    .map((item) => {
-      const key = item.path.split("/").pop()!;
-      return {
-        ...item,
-        key,
-        label: t(`sidebar.${key}`),
-        desc: t(`search.${key}`),
-      };
-    })
+  const results = navItemsFor(user?.role)
+    .filter((item) => !item.isLogout)
+    .map((item) => ({
+      ...item,
+      label: t(`sidebar.${item.labelKey}`),
+      desc: t(`search.${item.labelKey}`),
+    }))
     .filter((i) =>
-      `${i.label} ${i.desc} ${i.key}`.toLowerCase().includes(query),
+      `${i.label} ${i.desc} ${i.labelKey}`.toLowerCase().includes(query),
     );
 
   return (
     <header className="w-full h-16 bg-white border-b border-gray-100 px-6 flex items-center justify-between sticky top-0 z-40 select-none">
       {/* Logo */}
       <div
-        onClick={() => navigate("/admin")}
+        onClick={() => navigate("/")}
         className={clx("cursor-pointer m-5 flex items-center")}
       >
         <Logo />
@@ -268,16 +265,18 @@ export const AdDashHeader: React.FC<HeaderProps> = ({ onSearch }) => {
                 </p>
                 <p className="text-xs text-wood-dark">{roleLabel}</p>
               </div>
-              <button
-                role="menuitem"
-                onClick={() => {
-                  navigate("/admin/settings");
-                  setIsProfileOpen(false);
-                }}
-                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-start text-gray-600 hover:bg-gray-50 hover:text-wood-dark cursor-pointer"
-              >
-                <i className="bi bi-gear text-base" /> {t("sidebar.settings")}
-              </button>
+              {user?.role === "admin" && (
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    navigate("/admin/settings");
+                    setIsProfileOpen(false);
+                  }}
+                  className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-start text-gray-600 hover:bg-gray-50 hover:text-wood-dark cursor-pointer"
+                >
+                  <i className="bi bi-gear text-base" /> {t("sidebar.settings")}
+                </button>
+              )}
               <div className="my-1.5 border-t border-gray-100" />
               <button
                 role="menuitem"

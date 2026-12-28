@@ -405,5 +405,15 @@
     "saved": "نرخ ذخیره شد",
     "failed": "ذخیره انجام نشد",
     "loadFailed": "دریافت نرخ‌ها ناموفق بود"
+  },
+  "supportDashboard": {
+    "title": "داشبورد پشتیبانی",
+    "loadFailed": "دریافت داشبورد ناموفق بود",
+    "total_orders": "کل سفارش‌ها",
+    "pending": "در انتظار",
+    "processing": "در حال انجام",
+    "delivered": "تحویل شده",
+    "canceled": "لغو شده",
+    "returned": "مرجوع شده"
   }
 }

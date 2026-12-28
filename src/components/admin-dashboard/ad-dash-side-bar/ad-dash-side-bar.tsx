@@ -1,6 +1,6 @@
 import styles from "./ad-dash-side-bar.module.css";
 
-import { adminDashboardSideBarItems } from "@/constants/adminDashboardSideBarItems";
+import { navItemsFor } from "@/constants/navItems";
 import { clx } from "@/utlities/clx";
 import i18n from "@/utlities/i18n";
 
@@ -26,11 +26,11 @@ const AdDashSideBar: React.FC<SideMenuProps> = ({
   const navigate = useNavigate();
   const location = useLocation(); // ✅ Get current route
   const logout = useStaffAuthStore((s) => s.logout);
+  const role = useStaffAuthStore((s) => s.user?.role);
+  const items = navItemsFor(role);
 
   // ✅ Find active item based on current path
-  const activeItem = adminDashboardSideBarItems.find(
-    (item) => location.pathname === item.path,
-  );
+  const activeItem = items.find((item) => location.pathname === item.path);
 
   return (
     <div
@@ -67,7 +67,7 @@ const AdDashSideBar: React.FC<SideMenuProps> = ({
           styles.custom_scrollBar,
         )}
       >
-        {adminDashboardSideBarItems.map((item) => {
+        {items.map((item) => {
           // ✅ Determine if current item is active based on route match
           const isActive = activeItem?.id === item.id;
 

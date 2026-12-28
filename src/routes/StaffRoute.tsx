@@ -57,3 +57,17 @@ export function StaffLoginRoute({ children }: { children: ReactNode }) {
   if (isInitializing) return null;
   return isAuthenticated ? <Navigate to="/" replace /> : <>{children}</>;
 }
+
+export function HomeRedirect() {
+  const role = useStaffAuthStore((s) => s.user?.role);
+  const isInitializing = useStaffAuthStore((s) => s.isInitializing);
+
+  if (isInitializing) return null;
+  // A visitor with no session ends up on /login through StaffRoute.
+  return (
+    <Navigate
+      to={role === "support" ? "/support" : "/admin/dashboard"}
+      replace
+    />
+  );
+}

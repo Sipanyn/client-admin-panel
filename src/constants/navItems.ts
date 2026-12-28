@@ -1,0 +1,21 @@
+import { adminDashboardSideBarItems } from "./adminDashboardSideBarItems";
+
+const supportSideBarItems = [
+  {
+    id: 1,
+    labelKey: "dashboard",
+    icon: "bi bi-grid-1x2-fill",
+    path: "/support",
+    isLogout: false,
+  },
+  {
+    id: 14,
+    labelKey: "logout",
+    icon: "bi bi-box-arrow-in-left",
+    path: "/auth/logout",
+    isLogout: true,
+  },
+];
+
+export const navItemsFor = (role?: string | null) =>
+  role === "support" ? supportSideBarItems : adminDashboardSideBarItems;

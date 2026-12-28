@@ -6,15 +6,16 @@ import AdminDashboardSettings from "@/components/pages/admin-dashboard/admin-das
 import AdminDashboardUsers from "@/components/pages/admin-dashboard/admin-dashboard-users/admin-dashboard-users";
 import AdminOrders from "@/components/pages/admin-dashboard/admin-orders/admin-orders";
 import AdminLogin from "@/components/pages/admin-login/admin-login";
-import { StaffLoginRoute, StaffRoute } from "./StaffRoute";
+import { HomeRedirect, StaffLoginRoute, StaffRoute } from "./StaffRoute";
 import AdminDisputes from "@/components/pages/admin-dashboard/admin-disputes/admin-disputes";
 import AdminMaterials from "@/components/pages/admin-dashboard/admin-materials/admin-materials";
 import AdminShipping from "@/components/pages/admin-dashboard/admin-shipping/admin-shipping";
+import SupportDashboard from "@/components/pages/support/support-dashboard";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <Navigate to="/admin/dashboard" replace />,
+    element: <HomeRedirect />,
   },
   {
     path: "/login",
@@ -44,7 +45,16 @@ export const router = createBrowserRouter([
     ],
   },
   {
+    path: "/support",
+    element: (
+      <StaffRoute roles={["support"]}>
+        <AdminMainLayout />
+      </StaffRoute>
+    ),
+    children: [{ index: true, element: <SupportDashboard /> }],
+  },
+  {
     path: "*",
-    element: <Navigate to="/admin/dashboard" replace />,
+    element: <Navigate to="/" replace />,
   },
 ]);

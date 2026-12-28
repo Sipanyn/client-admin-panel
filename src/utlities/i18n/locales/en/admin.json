@@ -408,5 +408,15 @@
     "saved": "نرخ ذخیره شد",
     "failed": "ذخیره انجام نشد",
     "loadFailed": "دریافت نرخ‌ها ناموفق بود"
+  },
+  "supportDashboard": {
+    "title": "Support dashboard",
+    "loadFailed": "Could not load the dashboard",
+    "total_orders": "Total orders",
+    "pending": "Pending",
+    "processing": "Processing",
+    "delivered": "Delivered",
+    "canceled": "Canceled",
+    "returned": "Returned"
   }
 }
