@@ -51,7 +51,10 @@ export const router = createBrowserRouter([
         <AdminMainLayout />
       </StaffRoute>
     ),
-    children: [{ index: true, element: <SupportDashboard /> }],
+    children: [
+      { index: true, element: <SupportDashboard /> },
+      { path: "orders", element: <AdminOrders /> },
+    ],
   },
   {
     path: "*",

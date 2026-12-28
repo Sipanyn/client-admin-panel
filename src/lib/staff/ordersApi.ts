@@ -1,5 +1,6 @@
 import type { Order, OrderStatus } from "@/stores/useAllOrdersStore";
 import { staffApi } from "./client";
+import { useStaffAuthStore } from "@/stores/staffAuthStore";
 
 // The UI spells it "cancelled", the backend "canceled".
 const STATUS: Record<string, OrderStatus> = { canceled: "cancelled" };
@@ -51,8 +52,18 @@ const toOrder = (o: any): Order => {
   };
 };
 
-export const listOrders = async () =>
-  (await staffApi.get<any[]>("/admin/orders")).map(toOrder);
+export const listOrders = async () => {
+  const role = useStaffAuthStore.getState().user?.role;
+  const path = role === "support" ? "/support/orders" : "/admin/orders";
+  return (await staffApi.get<any[]>(path)).map(toOrder);
+};
+
+export const updateOrderStatus = async (id: string, status: OrderStatus) =>
+  toOrder(
+    await staffApi.post<any>(`/support/orders/${id}/status`, {
+      status: status === "cancelled" ? "canceled" : status,
+    }),
+  );
 
 export const confirmOrder = async (id: string) =>
   toOrder(await staffApi.post<any>(`/admin/orders/${id}/confirm`));

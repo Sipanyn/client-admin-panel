@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import useAllOrdersStore, { type Order } from "@/stores/useAllOrdersStore";
 import { useAllManufacturersStore } from "@/stores/useAllManufacturersStore";
 import OrderInspection from "./order-inspection";
+import { useStaffAuthStore } from "@/stores/staffAuthStore";
+import SupportStatusActions from "./support-status-actions";
 
 type Props = { open: boolean; order: Order | null; onClose: () => void };
 
@@ -25,10 +27,11 @@ export default function AdminOrderDetailsModal({
   const { manufacturers, fetchManufacturers } = useAllManufacturersStore();
   const [choice, setChoice] = useState("");
   const [busy, setBusy] = useState(false);
+  const isSupport = useStaffAuthStore((s) => s.user?.role === "support");
 
   useEffect(() => {
-    if (open) void fetchManufacturers();
-    else setChoice("");
+    if (!open) setChoice("");
+    else if (!isSupport) void fetchManufacturers();
   }, [open, fetchManufacturers]);
 
   if (!order) return null;
@@ -60,9 +63,11 @@ export default function AdminOrderDetailsModal({
     <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-60 bg-black/40 backdrop-blur-sm" />
-        {order.status === "quality_check" && (
+        {!isSupport && order.status === "quality_check" && (
           <OrderInspection key={order.id} orderId={order.id} />
         )}
+
+        {isSupport && <SupportStatusActions key={order.id} order={order} />}
 
         <Dialog.Content
           aria-describedby={undefined}
@@ -95,7 +100,7 @@ export default function AdminOrderDetailsModal({
             <p>
               {t("orders.columns.total")}: ${order.total.toFixed(2)}
             </p>
-            {order.status === "pending" && (
+            {!isSupport && order.status === "pending" && (
               <button
                 type="button"
                 disabled={busy}
@@ -107,36 +112,40 @@ export default function AdminOrderDetailsModal({
             )}
           </div>
 
-          <div className={card}>
-            <h3 className={heading}>{t("orders.factory")}</h3>
-            <p>{order.factoryName || "-"}</p>
-            {!closed && (
-              <div className="flex gap-2">
-                <select
-                  value={factoryId}
-                  onChange={(e) => setChoice(e.target.value)}
-                  className="flex-1 rounded-xl border border-gray-300 px-3 py-2"
-                >
-                  <option value="">{t("orders.selectFactory")}</option>
-                  {manufacturers.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.name}
-                    </option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  disabled={busy || !factoryId || factoryId === order.factoryId}
-                  onClick={() =>
-                    run(() => assign(order.id, factoryId), "orders.assigned")
-                  }
-                  className={button}
-                >
-                  {t("orders.assign")}
-                </button>
-              </div>
-            )}
-          </div>
+          {!isSupport && (
+            <div className={card}>
+              <h3 className={heading}>{t("orders.factory")}</h3>
+              <p>{order.factoryName || "-"}</p>
+              {!closed && (
+                <div className="flex gap-2">
+                  <select
+                    value={factoryId}
+                    onChange={(e) => setChoice(e.target.value)}
+                    className="flex-1 rounded-xl border border-gray-300 px-3 py-2"
+                  >
+                    <option value="">{t("orders.selectFactory")}</option>
+                    {manufacturers.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.name}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    disabled={
+                      busy || !factoryId || factoryId === order.factoryId
+                    }
+                    onClick={() =>
+                      run(() => assign(order.id, factoryId), "orders.assigned")
+                    }
+                    className={button}
+                  >
+                    {t("orders.assign")}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
 
           <div className={card}>
             <h3 className={heading}>{t("orders.columns.customer")}</h3>

@@ -9,6 +9,13 @@ const supportSideBarItems = [
     isLogout: false,
   },
   {
+    id: 2,
+    labelKey: "orders",
+    icon: "bi bi-bag",
+    path: "/support/orders",
+    isLogout: false,
+  },
+  {
     id: 14,
     labelKey: "logout",
     icon: "bi bi-box-arrow-in-left",

@@ -308,7 +308,14 @@
     "sureFail": "Fail this order? Held payment will be marked for refund.",
     "yes": "Yes",
     "no": "No",
-    "inspectionSaved": "Inspection saved"
+    "inspectionSaved": "Inspection saved",
+    "actions": {
+      "confirmed": "Confirm order",
+      "cancelled": "Cancel order",
+      "returned": "Mark as returned"
+    },
+    "statusSure": "Change status to “{{status}}”? This can't be undone here.",
+    "statusSaved": "Status updated"
   },
   "users": {
     "title": "Users",

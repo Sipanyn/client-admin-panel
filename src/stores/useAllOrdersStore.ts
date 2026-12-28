@@ -3,6 +3,7 @@ import {
   confirmOrder,
   assignFactory,
   inspectOrder,
+  updateOrderStatus,
 } from "@/lib/staff/ordersApi";
 import { create } from "zustand";
 
@@ -96,6 +97,7 @@ interface OrdersStore {
     status: "passed" | "failed",
     notes: string,
   ) => Promise<void>;
+  setStatus: (id: string, status: OrderStatus) => Promise<void>;
 }
 
 const replace = (orders: Order[], next: Order) =>
@@ -123,6 +125,10 @@ const useAllOrdersStore = create<OrdersStore>((set, get) => ({
   inspect: async (id, status, notes) => {
     await inspectOrder(id, status, notes);
     await get().fetch(); // the response has no order, so reload
+  },
+  setStatus: async (id, status) => {
+    const order = await updateOrderStatus(id, status);
+    set((s) => ({ orders: replace(s.orders, order) }));
   },
 }));
 
