@@ -220,10 +220,14 @@
       "text_model": "مدل متنی",
       "vision_model": "مدل بینایی",
       "image_model": "مدل تولید تصویر",
-      "background_removal_model": "مدل حذف پس‌زمینه"
+      "background_removal_model": "مدل حذف پس‌زمینه",
+      "image_edit_model": "مدل ویرایش تصویر"
     },
     "apiKeyRequired": "وارد کردن کلید API الزامی است",
-    "modelRequired": "انتخاب مدل الزامی است"
+    "modelRequired": "انتخاب مدل الزامی است",
+    "configTitle": "تنظیمات",
+    "fieldName": "نام تنظیم جدید",
+    "addField": "افزودن"
   },
   "clearFilters": "حذف فیلترها",
   "orders": {

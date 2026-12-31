@@ -223,10 +223,14 @@
       "text_model": "Text model",
       "vision_model": "Vision model",
       "image_model": "Image model",
-      "background_removal_model": "Background removal model"
+      "background_removal_model": "Background removal model",
+      "image_edit_model": "Image edit model"
     },
     "apiKeyRequired": "API key is required",
-    "modelRequired": "Model is required"
+    "modelRequired": "Model is required",
+    "configTitle": "Settings",
+    "fieldName": "New setting name",
+    "addField": "Add"
   },
   "clearFilters": "Clear filters",
   "orders": {
